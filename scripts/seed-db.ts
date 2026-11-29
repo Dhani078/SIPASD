@@ -13,7 +13,7 @@ async function seed() {
 
   console.log('Seeding Master Data Bidang Dispora...');
   const bidangList = [
-    [1, 'SEKR', 'Sekretariat Dispora', 'Pebriadin Hapiz, AP, M.Si', '19780214 199612 1 001'],
+    [1, 'SEKR', 'Sekretariat Dispora', 'Pebriadin Hapiz, A.P., M.Si', '19750208 199311 1 001'],
     [2, 'PORA', 'Bidang Pembudayaan Olahraga', 'Budiono, S.Pd, M.AP', '19800315 200501 1 008'],
     [3, 'PRESTASI', 'Bidang Peningkatan Prestasi Olahraga', 'H. Heru Susanto, SE, MM', '19750820 200212 1 003'],
     [4, 'PEMUDA', 'Bidang Pengembangan & Pemberdayaan Pemuda', 'Drs. H. M. Fauzi, M.Si', '19711104 199803 1 005'],
@@ -66,8 +66,8 @@ async function seed() {
     ],
     [
       'usr-kadis-01',
-      '19780214 199612 1 001',
-      'Pebriadin Hapiz, AP, M.Si',
+      '19750208 199311 1 001',
+      'Pebriadin Hapiz, A.P., M.Si',
       'kadis',
       'pebriadin.kadis@kalselprov.go.id',
       passwordHash,

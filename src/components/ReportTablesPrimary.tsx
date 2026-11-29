@@ -5,25 +5,25 @@ export function ReportTableMasuk({ data, summary }: { data: Record<string, unkno
     <table className="w-full text-left text-xs border border-slate-300 print:text-[10px]">
       <thead className="bg-slate-100 text-slate-800 font-bold border-b-2 border-slate-300 print:bg-slate-200 print:text-slate-950">
         <tr>
-          <th className="p-2 print:p-1.5 border-r border-slate-300 w-10 text-center">No</th>
-          <th className="p-2 print:p-1.5 border-r border-slate-300 w-[12%]">No. Agenda</th>
-          <th className="p-2 print:p-1.5 border-r border-slate-300 w-[8%]">Tgl Terima</th>
-          <th className="p-2 print:p-1.5 border-r border-slate-300 w-[16%]">Nomor Surat</th>
-          <th className="p-2 print:p-1.5 border-r border-slate-300 w-[8%]">Tgl Surat</th>
-          <th className="p-2 print:p-1.5 border-r border-slate-300 w-[15%]">Asal Instansi</th>
-          <th className="p-2 print:p-1.5 border-r border-slate-300 w-[19%]">Perihal</th>
-          <th className="p-2 print:p-1.5 border-r border-slate-300 w-[14%]">Bidang Tujuan Disposisi</th>
-          <th className="p-2 print:p-1.5 text-center w-[8%]">Sifat</th>
+          <th className="p-2 print:p-1.5 border-r border-slate-300 w-8 text-center">No</th>
+          <th className="p-2 print:p-1.5 border-r border-slate-300 whitespace-nowrap">No. Agenda</th>
+          <th className="p-2 print:p-1.5 border-r border-slate-300 whitespace-nowrap">Tgl Terima</th>
+          <th className="p-2 print:p-1.5 border-r border-slate-300 w-[15%]">Nomor Surat</th>
+          <th className="p-2 print:p-1.5 border-r border-slate-300 whitespace-nowrap">Tgl Surat</th>
+          <th className="p-2 print:p-1.5 border-r border-slate-300 w-[14%]">Asal Instansi</th>
+          <th className="p-2 print:p-1.5 border-r border-slate-300 w-[20%]">Perihal</th>
+          <th className="p-2 print:p-1.5 border-r border-slate-300 w-[13%]">Bidang Tujuan Disposisi</th>
+          <th className="p-2 print:p-1.5 text-center whitespace-nowrap">Sifat</th>
         </tr>
       </thead>
       <tbody className="divide-y divide-slate-200">
         {data.map((r, i) => (
           <tr key={i} className="hover:bg-slate-50">
             <td className="p-2 print:p-1.5 border-r border-slate-200 text-center text-slate-500">{i + 1}</td>
-            <td className="p-2 print:p-1.5 border-r border-slate-200 font-medium text-slate-900">{String(r.nomor_agenda)}</td>
-            <td className="p-2 print:p-1.5 border-r border-slate-200 text-slate-700">{String(r.tanggal_diterima).slice(0, 10)}</td>
+            <td className="p-2 print:p-1.5 border-r border-slate-200 font-medium text-slate-900 whitespace-nowrap">{String(r.nomor_agenda)}</td>
+            <td className="p-2 print:p-1.5 border-r border-slate-200 text-slate-700 whitespace-nowrap">{String(r.tanggal_diterima).slice(0, 10)}</td>
             <td className="p-2 print:p-1.5 border-r border-slate-200 font-mono text-[11px] print:text-[9.5px] text-slate-800 break-all">{String(r.nomor_surat)}</td>
-            <td className="p-2 print:p-1.5 border-r border-slate-200 text-slate-700">{String(r.tanggal_surat).slice(0, 10)}</td>
+            <td className="p-2 print:p-1.5 border-r border-slate-200 text-slate-700 whitespace-nowrap">{String(r.tanggal_surat).slice(0, 10)}</td>
             <td className="p-2 print:p-1.5 border-r border-slate-200 text-slate-800 font-medium">{String(r.asal_instansi)}</td>
             <td className="p-2 print:p-1.5 border-r border-slate-200 text-slate-700 leading-snug">{String(r.perihal)}</td>
             <td className="p-2 print:p-1.5 border-r border-slate-200 text-[11px] print:text-[9.5px] text-emerald-800">{r.bidang_tujuan ? String(r.bidang_tujuan) : '-'}</td>
@@ -61,11 +61,11 @@ export function ReportTableKeluar({ data }: { data: Record<string, unknown>[] })
     <table className="w-full text-left text-xs border border-slate-300 print:text-[10px]">
       <thead className="bg-slate-100 text-slate-800 font-bold border-b-2 border-slate-300 print:bg-slate-200 print:text-slate-950">
         <tr>
-          <th className="p-2 print:p-1.5 border-r border-slate-300 w-10 text-center">No</th>
-          <th className="p-2 print:p-1.5 border-r border-slate-300 w-[13%]">No. Agenda</th>
-          <th className="p-2 print:p-1.5 border-r border-slate-300 w-[16%]">Nomor Surat Dinas</th>
-          <th className="p-2 print:p-1.5 border-r border-slate-300 w-[8%]">Tgl Surat</th>
-          <th className="p-2 print:p-1.5 border-r border-slate-300 w-[8%]">Tgl Terbit</th>
+          <th className="p-2 print:p-1.5 border-r border-slate-300 w-8 text-center">No</th>
+          <th className="p-2 print:p-1.5 border-r border-slate-300 whitespace-nowrap">No. Agenda</th>
+          <th className="p-2 print:p-1.5 border-r border-slate-300 w-[15%]">Nomor Surat Dinas</th>
+          <th className="p-2 print:p-1.5 border-r border-slate-300 whitespace-nowrap">Tgl Surat</th>
+          <th className="p-2 print:p-1.5 border-r border-slate-300 whitespace-nowrap">Tgl Terbit</th>
           <th className="p-2 print:p-1.5 border-r border-slate-300 w-[12%]">Klasifikasi</th>
           <th className="p-2 print:p-1.5 border-r border-slate-300 w-[13%]">Bidang Pemrakarsa</th>
           <th className="p-2 print:p-1.5 border-r border-slate-300 w-[14%]">Tujuan Instansi</th>
@@ -76,10 +76,10 @@ export function ReportTableKeluar({ data }: { data: Record<string, unknown>[] })
         {data.map((r, i) => (
           <tr key={i} className="hover:bg-slate-50">
             <td className="p-2 print:p-1.5 border-r border-slate-200 text-center text-slate-500">{i + 1}</td>
-            <td className="p-2 print:p-1.5 border-r border-slate-200 font-medium text-slate-900">{String(r.nomor_agenda)}</td>
+            <td className="p-2 print:p-1.5 border-r border-slate-200 font-medium text-slate-900 whitespace-nowrap">{String(r.nomor_agenda)}</td>
             <td className="p-2 print:p-1.5 border-r border-slate-200 font-mono text-[11px] print:text-[9.5px] text-slate-800 break-all">{String(r.nomor_surat)}</td>
-            <td className="p-2 print:p-1.5 border-r border-slate-200 text-slate-700">{String(r.tanggal_surat).slice(0, 10)}</td>
-            <td className="p-2 print:p-1.5 border-r border-slate-200 text-slate-700">{String(r.tanggal_diterbitkan || r.tanggal_surat).slice(0, 10)}</td>
+            <td className="p-2 print:p-1.5 border-r border-slate-200 text-slate-700 whitespace-nowrap">{String(r.tanggal_surat).slice(0, 10)}</td>
+            <td className="p-2 print:p-1.5 border-r border-slate-200 text-slate-700 whitespace-nowrap">{String(r.tanggal_diterbitkan || r.tanggal_surat).slice(0, 10)}</td>
             <td className="p-2 print:p-1.5 border-r border-slate-200 text-[11px] print:text-[9.5px] font-mono text-emerald-800">{String(r.kode_klasifikasi)} - {String(r.nama_klasifikasi)}</td>
             <td className="p-2 print:p-1.5 border-r border-slate-200 text-slate-800 font-medium">{String(r.bidang_pemrakarsa)}</td>
             <td className="p-2 print:p-1.5 border-r border-slate-200 text-slate-800">{String(r.tujuan_instansi)}</td>

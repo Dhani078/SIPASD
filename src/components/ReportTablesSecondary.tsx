@@ -22,11 +22,11 @@ export function ReportTableKepatuhan({ data }: { data: Record<string, unknown>[]
         {data.map((r, i) => (
           <tr key={i} className="hover:bg-slate-50">
             <td className="p-2 print:p-1.5 border-r border-slate-200 text-center text-slate-500">{i + 1}</td>
-            <td className="p-2 print:p-1.5 border-r border-slate-200 font-medium text-slate-800">{String(r.nomor_agenda)}</td>
+            <td className="p-2 print:p-1.5 border-r border-slate-200 font-medium text-slate-800 whitespace-nowrap">{String(r.nomor_agenda)}</td>
             <td className="p-2 print:p-1.5 border-r border-slate-200 text-slate-700 leading-snug">{String(r.perihal)}</td>
             <td className="p-2 print:p-1.5 border-r border-slate-200 font-medium">{String(r.bidang_tujuan)}</td>
             <td className="p-2 print:p-1.5 border-r border-slate-200 text-slate-600">{String(r.pejabat_pendisposisi)}</td>
-            <td className="p-2 print:p-1.5 border-r border-slate-200">{r.batas_waktu ? String(r.batas_waktu).slice(0, 10) : '-'}</td>
+            <td className="p-2 print:p-1.5 border-r border-slate-200 whitespace-nowrap">{r.batas_waktu ? String(r.batas_waktu).slice(0, 10) : '-'}</td>
             <td className="p-2 print:p-1.5 border-r border-slate-200 text-center">
               <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${r.status_penyelesaian === 'SELESAI' ? 'bg-emerald-100 text-emerald-800' : r.status_penyelesaian === 'PROSES' ? 'bg-blue-100 text-blue-800' : 'bg-amber-100 text-amber-800'}`}>
                 {String(r.status_penyelesaian)}
@@ -152,11 +152,11 @@ export function ReportTableEkspedisi({ data }: { data: Record<string, unknown>[]
         {data.map((r, i) => (
           <tr key={i} className="hover:bg-slate-50">
             <td className="p-2 print:p-1.5 border-r border-slate-200 text-center text-slate-500">{i + 1}</td>
-            <td className="p-2 print:p-1.5 border-r border-slate-200 font-medium text-slate-900">{String(r.nomor_agenda)}</td>
+            <td className="p-2 print:p-1.5 border-r border-slate-200 font-medium text-slate-900 whitespace-nowrap">{String(r.nomor_agenda)}</td>
             <td className="p-2 print:p-1.5 border-r border-slate-200 font-mono text-[11px] print:text-[9.5px] break-all">{String(r.nomor_surat)}</td>
             <td className="p-2 print:p-1.5 border-r border-slate-200 font-medium text-slate-800">{String(r.tujuan_instansi)}</td>
             <td className="p-2 print:p-1.5 border-r border-slate-200 text-slate-700">{String(r.bidang_pemrakarsa || '-')}</td>
-            <td className="p-2 print:p-1.5 border-r border-slate-200">{r.tanggal_kirim ? String(r.tanggal_kirim).slice(0, 10) : '-'}</td>
+            <td className="p-2 print:p-1.5 border-r border-slate-200 whitespace-nowrap">{r.tanggal_kirim ? String(r.tanggal_kirim).slice(0, 10) : '-'}</td>
             <td className="p-2 print:p-1.5 border-r border-slate-200 text-slate-700">
               {r.status_ekspedisi === 'TERCATAT' ? `${String(r.kurir_pengirim || '-')} -> ${String(r.penerima_nama || '-')}` : '-'}
             </td>

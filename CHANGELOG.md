@@ -8,6 +8,17 @@ Semua perubahan pada proyek **SIPASD (Sistem Informasi Pengelolaan Arsip Surat D
 
 ---
 
+## [2.82.0] - 2026-11-30
+
+### Fixed & Polished
+- **Koreksi NIP Resmi Kepala Dinas (`ReportsManagementView.tsx`, `src/data/users.ts`, `scripts/seed-db.ts`, `scripts/master_chrome_audit.py`, TiDB Cloud)**: Memperbarui nama dan NIP resmi Kepala Dinas Kepemudaan dan Olahraga Provinsi Kalimantan Selatan menjadi **Pebriadin Hapiz, A.P., M.Si** (`NIP. 19750208 199311 1 001`) sesuai dokumen asli instansi.
+- **Penyempurnaan Tata Letak Cetak Laporan A4 Landscape (`ReportsManagementView.tsx`, `ReportTablesPrimary.tsx`, `ReportTablesSecondary.tsx`)**:
+  * Judul laporan dan periode kini benar-benar rata tengah (`print:block print:text-center`) sejajar dengan Kop Dinas Pemprov Kalsel.
+  * Kolom `No. Agenda` dan seluruh kolom tanggal (`Tgl Terima`, `Tgl Surat`, `Tgl Terbit`, `Batas Waktu`, `Tgl Kirim`) diberi `whitespace-nowrap` agar selalu tampil utuh dalam 1 baris tanpa terpotong.
+  * Blok tanda tangan kanan (`Rana Nur Syifa`) diposisikan di sisi kanan kertas (`justify-self-end`) dengan perataan teks rata kiri (`text-left`) sesuai standar tata naskah dinas.
+
+---
+
 ## [2.81.0] - 2026-11-30
 
 ### Security, Fixed & Polish (Final Human E2E Audit Sign-Off)

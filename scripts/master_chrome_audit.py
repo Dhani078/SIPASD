@@ -334,7 +334,7 @@ async def run_master_audit():
         users_data = await page.evaluate("""() => {
             const rows = document.querySelectorAll('.account-row').length;
             const text = document.body.innerText;
-            const hasKadisNip = text.includes('19780214 199612 1 001') || text.includes('197802141996121001');
+            const hasKadisNip = text.includes('19750208 199311 1 001') || text.includes('197502081993111001');
             const hasDev = text.includes('developer');
             return {
                 userCount: rows,

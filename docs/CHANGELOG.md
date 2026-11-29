@@ -5,6 +5,13 @@ Format: `[YYYY-MM-DD] Fitur/Perbaikan - Deskripsi`
 
 ---
 
+## [2026-11-30] Koreksi NIP Resmi Kadispora & Polesan Presisi Cetak Laporan (v2.82.0)
+
+- NIP Resmi Kepala Dinas: Memperbarui data Pebriadin Hapiz, A.P., M.Si menjadi `NIP. 19750208 199311 1 001` pada cetakan laporan, profil pengguna, seed script, dan TiDB Cloud.
+- Presisi Cetak A4 Landscape: Judul laporan & periode rata tengah sejajar Kop Dinas (`print:block print:text-center`), kolom No. Agenda dan tanggal anti-patah baris (`whitespace-nowrap`), serta blok tanda tangan kanan rata kiri di sisi kanan halaman (`justify-self-end text-left`).
+
+---
+
 ## [2026-11-30] Final Human E2E Audit Sign-Off & Hardening Rilis (v2.81.0)
 
 - Proxy PDF (`/api/pdf`): Menghapus fallback redirect 307 ke signed URL Cloudinary yang berpotensi mengekspos `api_key`/`signature`; berkas tidak ditemukan kini membalas HTTP 404 JSON bersih.

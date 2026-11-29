@@ -114,7 +114,7 @@ export default function ReportsManagementView({ currentUser: _currentUser }: Pro
           <div className="w-16 flex-shrink-0" />
         </div>
 
-        <div className="mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-100 pb-3 print:border-none print:text-center print:pb-0 print:mb-3">
+        <div className="mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-100 pb-3 print:block print:border-none print:text-center print:pb-0 print:mb-3">
           <div>
             <h1 className="text-sm sm:text-base font-bold uppercase tracking-wide text-slate-900">
               {reportType === '1' && 'Buku Agenda Register Surat Masuk'}
@@ -166,11 +166,11 @@ export default function ReportsManagementView({ currentUser: _currentUser }: Pro
             <p className="font-bold">Kepala Dinas Kepemudaan dan Olahraga</p>
             <p className="font-bold">Provinsi Kalimantan Selatan</p>
             <div className="h-16" />
-            <p className="font-bold underline text-slate-950">Pebriadin Hapiz, AP, M.Si</p>
+            <p className="font-bold underline text-slate-950">Pebriadin Hapiz, A.P., M.Si</p>
             <p className="text-[11px] text-slate-700">Pembina Utama Muda (IV/c)</p>
-            <p className="text-[11px] font-mono text-slate-700">NIP. 19780214 199612 1 001</p>
+            <p className="text-[11px] font-mono text-slate-700">NIP. 19750208 199311 1 001</p>
           </div>
-          <div className="text-right">
+          <div className="justify-self-end text-left min-w-[230px]">
             <p>Banjarmasin, {todayStr}</p>
             <p className="font-bold">Pengelola Arsip Kedinasan</p>
             <p className="font-bold">Sekretariat Dispora Kalsel</p>

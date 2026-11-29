@@ -33,11 +33,11 @@ export const demoUsers: DemoUser[] = [
   },
   {
     username: 'kadis',
-    name: 'Pebriadin Hapiz, AP, M.Si',
+    name: 'Pebriadin Hapiz, A.P., M.Si',
     role: 'Kepala Dinas / Pengguna Anggaran',
     label: 'Kadispora',
     initials: 'PH',
-    nip: '197802141996121001',
+    nip: '197502081993111001',
     email: 'pebriadin.kadis@kalselprov.go.id',
     unitKerja: 'Pimpinan Dinas',
   },

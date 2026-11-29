@@ -1,7 +1,8 @@
 import type { LetterRecord } from '@/types';
 import { downloadBlob } from './download';
 
-export async function exportExcel(letters: LetterRecord[]) {
+export async function exportExcel(letters: LetterRecord[], filePrefix = 'Buku-Agenda-Dispora') {
+  if (!letters.length) return;
   const { Workbook } = await import('exceljs');
   const workbook = new Workbook();
   workbook.creator = 'SIPASD Dispora Kalsel';
@@ -47,6 +48,6 @@ export async function exportExcel(letters: LetterRecord[]) {
     new Blob([buffer], {
       type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
     }),
-    `Buku-Agenda-Dispora-${yearLabel}.xlsx`
+    `${filePrefix}-${yearLabel}.xlsx`
   );
 }

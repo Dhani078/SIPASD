@@ -8,6 +8,16 @@ Semua perubahan pada proyek **SIPASD (Sistem Informasi Pengelolaan Arsip Surat D
 
 ---
 
+## [2.84.0] - 2026-11-30
+
+### Fixed
+- **Ekspor Excel Terfilter & Kontekstual pada 3 Modul Rekapitulasi (`DistributionView.tsx`, `AgendaRegisterView.tsx`, `DispositionHistoryView.tsx`, `exportExcel.ts`)**:
+  * **Distribusi Ekspedisi**: Tombol `Ekspor Excel` kini mengekspor hanya baris `filtered` sesuai tab (`Semua`, `Belum`, `Tercatat`) & pencarian aktif menggunakan format khusus `Rekap-Buku-Ekspedisi-*.xlsx` lengkap dengan kolom `Tgl Kirim`, `Kurir`, `Penerima`, dan `Status` (tidak lagi mengekspor full 437 surat Buku Agenda).
+  * **Buku Agenda Excel**: Tombol `Ekspor Excel (.xlsx)` kini mengekspor hanya baris `filtered` sesuai tab `Masuk` / `Keluar` / `Semua` serta filter Tahun, Bulan, dan Pencarian aktif dengan nama file dinamis (`Buku-Agenda-Masuk-*.xlsx` / `Buku-Agenda-Keluar-*.xlsx`).
+  * **Riwayat Disposisi Fisik**: Tombol `Ekspor Excel` kini mengekspor hanya surat masuk hasil filter status disposisi & bidang aktif dengan nama file `Riwayat-Disposisi-*.xlsx`, dan menonaktifkan tombol saat hasil filter 0 baris.
+
+---
+
 ## [2.83.0] - 2026-11-30
 
 ### Fixed & Enhanced

@@ -5,6 +5,14 @@ Format: `[YYYY-MM-DD] Fitur/Perbaikan - Deskripsi`
 
 ---
 
+## [2026-11-30] Perbaikan Ekspor Excel Terfilter pada Ekspedisi, Buku Agenda & Disposisi (v2.84.0)
+
+- Distribusi Ekspedisi (`DistributionView.tsx`): Tombol Ekspor Excel kini mengekspor hanya data `filtered` dengan format kolom khusus Ekspedisi (`Tgl Kirim`, `Kurir`, `Penerima`, `Status`) ke berkas `Rekap-Buku-Ekspedisi-*.xlsx`.
+- Buku Agenda Excel (`AgendaRegisterView.tsx`): Tombol Ekspor Excel mengikuti filter tab `Masuk`/`Keluar`, Tahun, Bulan, dan Pencarian dengan nama file spesifik.
+- Riwayat Disposisi (`DispositionHistoryView.tsx`): Tombol Ekspor Excel mengekspor hanya surat masuk terfilter sesuai tab status & filter disposisi aktif.
+
+---
+
 ## [2026-11-30] Folder Google Drive Disposisi & Sinkronisasi Tautan Cadangan (v2.83.0)
 
 - Folder Google Drive Khusus Disposisi: Membuat folder `Disposisi 2025`, `Disposisi 2026`, dan `Disposisi 2027` sejajar di `sistem magang` serta menghubungkannya pada `constants.ts`, `gdrive.ts`, dan `/api/upload` (`folder === 'disposisi'`).

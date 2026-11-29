@@ -5,14 +5,15 @@ import Icon from './Icon';
 import DistributionTable, { type ExpeditionRecord } from './DistributionTable';
 import ExpeditionFormModal from './ExpeditionFormModal';
 import ExpeditionInfoModal from './ExpeditionInfoModal';
+import { exportReportToExcel } from '@/lib/exportReportExcel';
 import type { LetterRecord } from '@/types';
 
 interface Props {
   letters: LetterRecord[];
-  onExport: () => void;
+  onExport?: () => void;
 }
 
-export default function DistributionView({ letters, onExport }: Props) {
+export default function DistributionView({ letters }: Props) {
   const [showForm, setShowForm] = useState(false);
   const [showInfo, setShowInfo] = useState(false);
   const [selectedLetter, setSelectedLetter] = useState<LetterRecord | null>(null);
@@ -73,6 +74,20 @@ export default function DistributionView({ letters, onExport }: Props) {
   const curPage = Math.min(page, totalPages);
   const paged = filtered.slice((curPage - 1) * pageSize, curPage * pageSize);
 
+  const handleExport = () => {
+    if (!filtered.length) return;
+    const rows = filtered.map((l) => {
+      const rec = l.rawId ? records[l.rawId] : undefined;
+      return {
+        nomor_agenda: `${l.id}/SK/DISPORA/${l.date?.slice(0, 4) || '2026'}`, nomor_surat: l.number,
+        tujuan_instansi: l.origin, bidang_pemrakarsa: l.division, tanggal_kirim: rec?.tanggal_kirim || '',
+        kurir_pengirim: rec?.kurir_pengirim || '-', penerima_nama: rec?.penerima_nama || '-',
+        status_ekspedisi: rec ? 'TERCATAT' : 'BELUM_TERCATAT',
+      };
+    });
+    void exportReportToExcel('7', rows, status === 'DONE' ? 'Tercatat' : status === 'PENDING' ? 'Belum' : 'Semua');
+  };
+
   return (
     <section className="panel">
       <div className="panel-heading flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -95,7 +110,7 @@ export default function DistributionView({ letters, onExport }: Props) {
           <p>Catatan distribusi fisik &amp; tanda terima kurir resmi kedinasan</p>
         </div>
         <div className="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto">
-          <button className="btn outline justify-center" onClick={onExport} type="button">
+          <button className="btn outline justify-center" disabled={filtered.length === 0} onClick={handleExport} type="button">
             <Icon name="download" /> Ekspor Excel
           </button>
           <button className="btn primary justify-center" onClick={() => { setSelectedLetter(null); setNotice(null); setShowForm(true); }} type="button">
@@ -158,23 +173,9 @@ export default function DistributionView({ letters, onExport }: Props) {
           </select>
         </div>
         <div className="flex items-center gap-1.5 self-center sm:self-auto">
-          <button
-            type="button"
-            disabled={curPage <= 1}
-            onClick={() => setPage((p) => Math.max(1, p - 1))}
-            className="btn outline"
-          >
-            Sebelumnya
-          </button>
+          <button type="button" disabled={curPage <= 1} onClick={() => setPage((p) => Math.max(1, p - 1))} className="btn outline">Sebelumnya</button>
           <span className="px-2 font-medium text-slate-700 whitespace-nowrap">{curPage} / {totalPages}</span>
-          <button
-            type="button"
-            disabled={curPage >= totalPages}
-            onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-            className="btn outline"
-          >
-            Berikutnya
-          </button>
+          <button type="button" disabled={curPage >= totalPages} onClick={() => setPage((p) => Math.min(totalPages, p + 1))} className="btn outline">Berikutnya</button>
         </div>
       </div>
 

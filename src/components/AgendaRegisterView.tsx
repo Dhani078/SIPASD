@@ -6,6 +6,7 @@ import Badge from './Badge';
 import YearFilterControl from './YearFilterControl';
 import { monthsList } from '@/data/constants';
 import { formatDate, letterKey } from '@/lib/format';
+import { exportExcel } from '@/lib/exportExcel';
 import type { LetterRecord } from '@/types';
 
 interface Props {
@@ -15,7 +16,7 @@ interface Props {
   onExport: () => void;
 }
 
-export default function AgendaRegisterView({ letters, onSelect, onExport }: Props) {
+export default function AgendaRegisterView({ letters, onSelect }: Props) {
   const [search, setSearch] = useState('');
   const [dir, setDir] = useState<'ALL' | 'in' | 'out'>('ALL');
   const [year, setYear] = useState('');
@@ -54,7 +55,12 @@ export default function AgendaRegisterView({ letters, onSelect, onExport }: Prop
           </div>
           <p>Rekapitulasi resmi seluruh register surat masuk dan keluar Dispora Kalsel</p>
         </div>
-        <button className="btn outline w-full sm:w-auto justify-center" onClick={onExport} type="button">
+        <button
+          className="btn outline w-full sm:w-auto justify-center"
+          disabled={filtered.length === 0}
+          onClick={() => void exportExcel(filtered, dir === 'in' ? 'Buku-Agenda-Masuk' : dir === 'out' ? 'Buku-Agenda-Keluar' : 'Buku-Agenda-Dispora')}
+          type="button"
+        >
           <Icon name="download" /> Ekspor Excel (.xlsx)
         </button>
       </div>

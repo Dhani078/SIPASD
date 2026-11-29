@@ -8,6 +8,7 @@ import DispositionFilters, { StatusFilter } from './DispositionFilters';
 import DispositionPagination from './DispositionPagination';
 import DispositionRowMenu from './DispositionRowMenu';
 import { formatDate, letterKey } from '@/lib/format';
+import { exportExcel } from '@/lib/exportExcel';
 import type { LetterRecord } from '@/types';
 
 interface Props {
@@ -19,7 +20,7 @@ interface Props {
   onExport: () => void;
 }
 
-export default function DispositionHistoryView({ letters, onSelect, onSelectDisp, onPrint, onEdit, onExport }: Props) {
+export default function DispositionHistoryView({ letters, onSelect, onSelectDisp, onPrint, onEdit }: Props) {
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
   const [yearFilter, setYearFilter] = useState('');
@@ -88,7 +89,12 @@ export default function DispositionHistoryView({ letters, onSelect, onSelectDisp
           </div>
           <p>Register {suratMasuk.length} lembar instruksi resmi Kepala Dinas terhadap seluruh naskah masuk</p>
         </div>
-        <button className="btn outline w-full sm:w-auto justify-center" onClick={onExport} type="button">
+        <button
+          className="btn outline w-full sm:w-auto justify-center"
+          disabled={filtered.length === 0}
+          onClick={() => void exportExcel(filtered, `Riwayat-Disposisi-${statusFilter === 'ALL' ? 'Semua' : statusFilter}`)}
+          type="button"
+        >
           <Icon name="download" /> Ekspor Excel
         </button>
       </div>

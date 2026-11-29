@@ -39,9 +39,7 @@ export function ReportTableKepatuhan({ data }: { data: Record<string, unknown>[]
       <tfoot className="bg-slate-100 font-semibold border-t-2 border-slate-300 text-slate-800 print:text-[10.5px]">
         <tr>
           <td colSpan={5} className="p-2.5 print:p-1.5 text-right font-bold">Total Rekapitulasi Monitoring:</td>
-          <td colSpan={3} className="p-2.5 print:p-1.5 text-center font-bold">
-            {data.length} Naskah ({totSelesai} Selesai, {totBelum} Dalam Proses/Tenggat)
-          </td>
+          <td colSpan={3} className="p-2.5 print:p-1.5 text-center font-bold">{data.length} Naskah ({totSelesai} Selesai, {totBelum} Proses/Tenggat)</td>
         </tr>
       </tfoot>
     </table>
@@ -49,7 +47,9 @@ export function ReportTableKepatuhan({ data }: { data: Record<string, unknown>[]
 }
 
 export function ReportTableKlasifikasi({ data }: { data: Record<string, unknown>[] }) {
-  const totSurat = data.reduce((acc, r) => acc + Number(r.total_surat_keluar || 0), 0);
+  const totMasuk = data.reduce((acc, r) => acc + Number(r.total_surat_masuk || 0), 0);
+  const totKeluar = data.reduce((acc, r) => acc + Number(r.total_surat_keluar || 0), 0);
+  const totSemua = totMasuk + totKeluar;
 
   return (
     <table className="w-full text-left text-xs border border-slate-300 print:text-[10px]">
@@ -58,23 +58,33 @@ export function ReportTableKlasifikasi({ data }: { data: Record<string, unknown>
           <th className="p-2.5 print:p-1.5 border-r border-slate-300 w-10 text-center">No</th>
           <th className="p-2.5 print:p-1.5 border-r border-slate-300 w-24 text-center">Kode Urusan</th>
           <th className="p-2.5 print:p-1.5 border-r border-slate-300">Nama Klasifikasi Kearsipan Dinas</th>
-          <th className="p-2.5 print:p-1.5 text-center w-36 font-bold">Total Surat Keluar</th>
+          <th className="p-2.5 print:p-1.5 border-r border-slate-300 text-center w-28">Surat Masuk</th>
+          <th className="p-2.5 print:p-1.5 border-r border-slate-300 text-center w-28">Surat Keluar</th>
+          <th className="p-2.5 print:p-1.5 text-center w-32 font-bold">Total Naskah</th>
         </tr>
       </thead>
       <tbody className="divide-y divide-slate-200">
-        {data.map((r, i) => (
-          <tr key={i} className="hover:bg-slate-50">
-            <td className="p-2.5 print:p-1.5 border-r border-slate-200 text-center text-slate-500">{i + 1}</td>
-            <td className="p-2.5 print:p-1.5 border-r border-slate-200 font-mono font-bold text-center text-emerald-800 bg-slate-50">{String(r.kode)}</td>
-            <td className="p-2.5 print:p-1.5 border-r border-slate-200 font-medium text-slate-800">{String(r.nama_klasifikasi)}</td>
-            <td className="p-2.5 print:p-1.5 text-center font-bold text-slate-900">{String(r.total_surat_keluar)} Berkas</td>
-          </tr>
-        ))}
+        {data.map((r, i) => {
+          const sm = Number(r.total_surat_masuk || 0);
+          const sk = Number(r.total_surat_keluar || 0);
+          return (
+            <tr key={i} className="hover:bg-slate-50">
+              <td className="p-2.5 print:p-1.5 border-r border-slate-200 text-center text-slate-500">{i + 1}</td>
+              <td className="p-2.5 print:p-1.5 border-r border-slate-200 font-mono font-bold text-center text-emerald-800 bg-slate-50">{String(r.kode)}</td>
+              <td className="p-2.5 print:p-1.5 border-r border-slate-200 font-medium text-slate-800">{String(r.nama_klasifikasi)}</td>
+              <td className="p-2.5 print:p-1.5 border-r border-slate-200 text-center text-slate-700">{sm} Berkas</td>
+              <td className="p-2.5 print:p-1.5 border-r border-slate-200 text-center text-slate-700">{sk} Berkas</td>
+              <td className="p-2.5 print:p-1.5 text-center font-bold text-slate-900">{sm + sk} Berkas</td>
+            </tr>
+          );
+        })}
       </tbody>
       <tfoot className="bg-slate-100 font-semibold border-t-2 border-slate-300 text-slate-800 print:text-[10.5px]">
         <tr>
-          <td colSpan={3} className="p-2.5 print:p-1.5 text-right font-bold">Total Akumulasi Surat Keluar:</td>
-          <td className="p-2.5 print:p-1.5 text-center font-bold text-slate-900">{totSurat} Berkas</td>
+          <td colSpan={3} className="p-2.5 print:p-1.5 border-r border-slate-300 text-right font-bold">Total Akumulasi Volume Naskah:</td>
+          <td className="p-2.5 print:p-1.5 border-r border-slate-300 text-center font-bold text-emerald-800">{totMasuk} Berkas</td>
+          <td className="p-2.5 print:p-1.5 border-r border-slate-300 text-center font-bold text-blue-800">{totKeluar} Berkas</td>
+          <td className="p-2.5 print:p-1.5 text-center font-bold text-slate-950">{totSemua} Berkas</td>
         </tr>
       </tfoot>
     </table>
@@ -112,8 +122,56 @@ export function ReportTableAudit({ data }: { data: Record<string, unknown>[] }) 
       </tbody>
       <tfoot className="bg-slate-100 font-semibold border-t-2 border-slate-300 text-slate-800 print:text-[10.5px]">
         <tr>
-          <td colSpan={7} className="p-2.5 print:p-1.5 text-right font-bold">Total Rekaman Audit Trail:</td>
+          <td colSpan={7} className="p-2.5 print:p-1.5 text-right font-bold">Total Rekaman Audit Trail (Maks. 500 Terbaru):</td>
           <td className="p-2.5 print:p-1.5 text-left font-bold">{data.length} Log Aktivitas</td>
+        </tr>
+      </tfoot>
+    </table>
+  );
+}
+
+export function ReportTableEkspedisi({ data }: { data: Record<string, unknown>[] }) {
+  const totTercatat = data.filter((r) => r.status_ekspedisi === 'TERCATAT').length;
+  const totBelum = data.length - totTercatat;
+
+  return (
+    <table className="w-full text-left text-xs border border-slate-300 print:text-[10px]">
+      <thead className="bg-slate-100 text-slate-800 font-bold border-b-2 border-slate-300 print:bg-slate-200 print:text-slate-950">
+        <tr>
+          <th className="p-2 print:p-1.5 border-r border-slate-300 w-10 text-center">No</th>
+          <th className="p-2 print:p-1.5 border-r border-slate-300 w-[13%]">No. Agenda</th>
+          <th className="p-2 print:p-1.5 border-r border-slate-300 w-[16%]">Nomor Surat</th>
+          <th className="p-2 print:p-1.5 border-r border-slate-300 w-[16%]">Tujuan Instansi</th>
+          <th className="p-2 print:p-1.5 border-r border-slate-300 w-[13%]">Bidang Pemrakarsa</th>
+          <th className="p-2 print:p-1.5 border-r border-slate-300 w-[9%]">Tgl Kirim</th>
+          <th className="p-2 print:p-1.5 border-r border-slate-300 w-[21%]">Kurir &amp; Penerima</th>
+          <th className="p-2 print:p-1.5 text-center w-[12%]">Status</th>
+        </tr>
+      </thead>
+      <tbody className="divide-y divide-slate-200">
+        {data.map((r, i) => (
+          <tr key={i} className="hover:bg-slate-50">
+            <td className="p-2 print:p-1.5 border-r border-slate-200 text-center text-slate-500">{i + 1}</td>
+            <td className="p-2 print:p-1.5 border-r border-slate-200 font-medium text-slate-900">{String(r.nomor_agenda)}</td>
+            <td className="p-2 print:p-1.5 border-r border-slate-200 font-mono text-[11px] print:text-[9.5px] break-all">{String(r.nomor_surat)}</td>
+            <td className="p-2 print:p-1.5 border-r border-slate-200 font-medium text-slate-800">{String(r.tujuan_instansi)}</td>
+            <td className="p-2 print:p-1.5 border-r border-slate-200 text-slate-700">{String(r.bidang_pemrakarsa || '-')}</td>
+            <td className="p-2 print:p-1.5 border-r border-slate-200">{r.tanggal_kirim ? String(r.tanggal_kirim).slice(0, 10) : '-'}</td>
+            <td className="p-2 print:p-1.5 border-r border-slate-200 text-slate-700">
+              {r.status_ekspedisi === 'TERCATAT' ? `${String(r.kurir_pengirim || '-')} -> ${String(r.penerima_nama || '-')}` : '-'}
+            </td>
+            <td className="p-2 print:p-1.5 text-center">
+              <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${r.status_ekspedisi === 'TERCATAT' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`}>
+                {r.status_ekspedisi === 'TERCATAT' ? 'Tercatat' : 'Belum'}
+              </span>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+      <tfoot className="bg-slate-100 font-semibold border-t-2 border-slate-300 text-slate-800 print:text-[10.5px]">
+        <tr>
+          <td colSpan={5} className="p-2.5 print:p-1.5 text-right font-bold">Total Distribusi Buku Ekspedisi:</td>
+          <td colSpan={3} className="p-2.5 print:p-1.5 text-center font-bold">{data.length} Surat ({totTercatat} Tercatat, {totBelum} Belum Tercatat)</td>
         </tr>
       </tfoot>
     </table>

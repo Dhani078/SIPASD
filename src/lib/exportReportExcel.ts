@@ -116,14 +116,14 @@ export async function exportReportToExcel(
       { header: 'No', key: 'no', width: 6 },
       { header: 'Kode Urusan', key: 'kode', width: 14 },
       { header: 'Nama Klasifikasi Kearsipan', key: 'nama', width: 45 },
-      { header: 'Total Surat Keluar', key: 'total', width: 20 },
+      { header: 'Surat Masuk', key: 'masuk', width: 16 },
+      { header: 'Surat Keluar', key: 'keluar', width: 16 },
+      { header: 'Total Naskah', key: 'total', width: 16 },
     ];
-    rows = data.map((r, i) => ({
-      no: i + 1,
-      kode: String(r.kode || ''),
-      nama: String(r.nama_klasifikasi || ''),
-      total: Number(r.total_surat_keluar || 0),
-    }));
+    rows = data.map((r, i) => {
+      const masuk = Number(r.total_surat_masuk || 0), keluar = Number(r.total_surat_keluar || 0);
+      return { no: i + 1, kode: String(r.kode || ''), nama: String(r.nama_klasifikasi || ''), masuk, keluar, total: masuk + keluar };
+    });
   } else if (reportType === '6') {
     title = 'Log-Audit-Trail-Sistem';
     sheetName = 'Audit Trail';
@@ -138,14 +138,29 @@ export async function exportReportToExcel(
       { header: 'User Agent', key: 'ua', width: 50 },
     ];
     rows = data.map((r, i) => ({
-      no: i + 1,
-      waktu: String(r.waktu_akses || '').replace('T', ' ').slice(0, 19),
-      nama: String(r.nama_pegawai || ''),
-      role: String(r.role_pengguna || ''),
-      action: String(r.tindakan || ''),
-      modul: String(r.modul_target || ''),
-      ip: String(r.ip_address || ''),
-      ua: String(r.user_agent || ''),
+      no: i + 1, waktu: String(r.waktu_akses || '').replace('T', ' ').slice(0, 19), nama: String(r.nama_pegawai || ''),
+      role: String(r.role_pengguna || ''), action: String(r.tindakan || ''), modul: String(r.modul_target || ''),
+      ip: String(r.ip_address || ''), ua: String(r.user_agent || ''),
+    }));
+  } else if (reportType === '7') {
+    title = 'Rekap-Buku-Ekspedisi';
+    sheetName = 'Buku Ekspedisi';
+    columns = [
+      { header: 'No', key: 'no', width: 6 },
+      { header: 'No. Agenda', key: 'agenda', width: 16 },
+      { header: 'Nomor Surat', key: 'nomor', width: 28 },
+      { header: 'Tujuan Instansi', key: 'tujuan', width: 32 },
+      { header: 'Bidang Pemrakarsa', key: 'bidang', width: 25 },
+      { header: 'Tgl Kirim', key: 'tgl', width: 14 },
+      { header: 'Kurir', key: 'kurir', width: 22 },
+      { header: 'Penerima', key: 'penerima', width: 24 },
+      { header: 'Status', key: 'status', width: 14 },
+    ];
+    rows = data.map((r, i) => ({
+      no: i + 1, agenda: String(r.nomor_agenda || ''), nomor: String(r.nomor_surat || ''), tujuan: String(r.tujuan_instansi || ''),
+      bidang: String(r.bidang_pemrakarsa || '-'), tgl: r.tanggal_kirim ? String(r.tanggal_kirim).slice(0, 10) : '-',
+      kurir: String(r.kurir_pengirim || '-'), penerima: String(r.penerima_nama || '-'),
+      status: r.status_ekspedisi === 'TERCATAT' ? 'Tercatat' : 'Belum Tercatat',
     }));
   }
 

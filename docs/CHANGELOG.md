@@ -5,6 +5,15 @@ Format: `[YYYY-MM-DD] Fitur/Perbaikan - Deskripsi`
 
 ---
 
+## [2026-11-30] Penyempurnaan Pusat Laporan Eksekutif (7 Laporan SPBE Siap Bimbingan - v2.80.0)
+
+- Laporan 5 (Volume Klasifikasi): Menampilkan akumulasi gabungan Surat Masuk + Surat Keluar + Total Naskah (174 + 262 = 436 berkas) pada tampilan web, cetak PDF, dan ekspor Excel.
+- Laporan 4 (Monitoring Kepatuhan): Perbaikan filter tanggal parsial (`startDate` saja atau `endDate` saja) dan label periode cetak.
+- Laporan 6 (Audit Trail): Pembatasan aman `LIMIT 500` rekaman terbaru agar halaman cetak tetap ringkas dan cepat.
+- Laporan 7 (Buku Ekspedisi Surat Keluar): Penambahan laporan distribusi ekspedisi dengan filter bidang, rekap Tercatat vs Belum Tercatat, cetak A4 landscape, dan ekspor `.xlsx`.
+
+---
+
 ## [2026-11-30] Hardening Keamanan Rilis Produksi & Validasi Audit End-to-End (v2.79.0)
 
 - Otorisasi Laporan Eksekutif: Membuka akses Pusat Laporan Eksekutif bagi Kepala Dinas (`kadis`) dan Administrator IT (`admin`) selain `developer`, dengan isolasi peran operasional tetap terjaga.

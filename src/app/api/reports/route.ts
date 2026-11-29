@@ -3,7 +3,7 @@ import { getSession } from '@/lib/auth';
 import { todayWitaString } from '@/lib/format';
 import { mapDivision } from '@/lib/letters';
 import { getReportMasuk, getReportKeluar, getReportDisposisi } from '@/lib/reports-queries';
-import { getReportKepatuhan, getReportKlasifikasi, getReportAudit } from '@/lib/reports-queries-secondary';
+import { getReportKepatuhan, getReportKlasifikasi, getReportAudit, getReportEkspedisi } from '@/lib/reports-queries-secondary';
 
 export async function GET(req: NextRequest) {
   const session = await getSession();
@@ -72,6 +72,10 @@ export async function GET(req: NextRequest) {
       case '6': {
         const rows = await getReportAudit(action, startDate, endDate);
         return NextResponse.json({ success: true, data: rows });
+      }
+      case '7': {
+        const rows = await getReportEkspedisi(startDate, endDate);
+        return NextResponse.json({ success: true, data: byDivision(rows) });
       }
       default:
         return NextResponse.json({ error: 'Tipe laporan tidak valid' }, { status: 400 });

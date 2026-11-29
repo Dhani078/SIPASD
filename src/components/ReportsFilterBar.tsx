@@ -69,6 +69,7 @@ export default function ReportsFilterBar({
             <option value="4">Laporan 4: Monitoring Kepatuhan Disposisi</option>
             <option value="5">Laporan 5: Rekap Volume per Klasifikasi</option>
             <option value="6">Laporan 6: Log Audit Trail Keamanan</option>
+            <option value="7">Laporan 7: Rekapitulasi Buku Ekspedisi</option>
           </select>
         </div>
 
@@ -91,7 +92,7 @@ export default function ReportsFilterBar({
           </div>
         </div>
 
-        {['1', '2', '3', '4'].includes(reportType) && (
+        {['1', '2', '3', '4', '7'].includes(reportType) && (
           <div>
             <label htmlFor="select-division-filter" className="block text-slate-600 font-medium mb-1">Filter Bidang / Unit Kerja:</label>
             <select id="select-division-filter" value={divisionFilter} onChange={(e) => setDivisionFilter(e.target.value)} className="w-full px-3 py-2 border border-slate-300 rounded-lg text-slate-800 bg-slate-50">

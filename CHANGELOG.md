@@ -8,6 +8,17 @@ Semua perubahan pada proyek **SIPASD (Sistem Informasi Pengelolaan Arsip Surat D
 
 ---
 
+## [2.80.0] - 2026-11-30
+
+### Enhanced & Fixed
+- **Penyempurnaan Pusat Laporan Eksekutif menjadi 7 Laporan Resmi SPBE (`reports-queries-secondary.ts`, `api/reports`, `ReportTablesSecondary.tsx`, `ReportsFilterBar.tsx`, `ReportsManagementView.tsx`, `exportReportExcel.ts`)**:
+  * **Laporan 5 (Rekap Volume per Kode Klasifikasi)**: Kini menghitung dan menampilkan akumulasi gabungan **Surat Masuk + Surat Keluar + Total Naskah** (174 SM + 262 SK = 436 berkas, 100% sinkron dengan Dashboard) dengan fallback klasifikasi konsisten untuk arsip historis.
+  * **Laporan 4 (Monitoring Kepatuhan Disposisi)**: Memperbaiki bug filter tanggal parsial (ketika hanya `startDate` atau hanya `endDate` yang diisi) serta menyelaraskan label periode pada header cetak.
+  * **Laporan 6 (Log Audit Trail Keamanan)**: Menambahkan batas aman `LIMIT 500` rekaman terbaru agar performa dan hasil cetak A4 landscape tetap terkendali.
+  * **Laporan 7 Baru (Rekapitulasi Buku Ekspedisi Surat Keluar)**: Menambahkan laporan resmi distribusi kurir & tanda terima surat keluar dengan filter bidang, status Tercatat vs Belum Tercatat, cetak A4 landscape berkop Pemprov Kalsel, dan ekspor Excel `.xlsx`.
+
+---
+
 ## [2.79.0] - 2026-11-30
 
 ### Security, Fixed & Release Sign-Off

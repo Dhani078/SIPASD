@@ -70,7 +70,7 @@ export default function SipasdMainView({
               : page === 'profile'
                 ? 'Informasi identitas aparatur, rincian kewenangan akses, dan riwayat sesi kedinasan.'
                 : page === 'reports'
-                  ? 'Kompilasi 6 laporan kearsipan eksekutif & audit trail kedinasan siap cetak dan ekspor Excel.'
+                  ? 'Kompilasi 7 laporan kearsipan eksekutif, buku ekspedisi & audit trail kedinasan siap cetak dan ekspor Excel.'
                   : page === 'history'
                     ? 'Pencatatan lembar disposisi kertas Kepala Dinas & status tindak lanjut bidang.'
                   : page === 'agenda' || page === 'excel'

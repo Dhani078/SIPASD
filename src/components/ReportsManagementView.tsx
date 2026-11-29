@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import ReportsFilterBar from './ReportsFilterBar';
 import { ReportTableMasuk, ReportTableKeluar, ReportTableDisposisiBidang } from './ReportTablesPrimary';
-import { ReportTableKepatuhan, ReportTableKlasifikasi, ReportTableAudit } from './ReportTablesSecondary';
+import { ReportTableKepatuhan, ReportTableKlasifikasi, ReportTableAudit, ReportTableEkspedisi } from './ReportTablesSecondary';
 import { exportReportToExcel } from '@/lib/exportReportExcel';
 import { formatDate, todayWitaString } from '@/lib/format';
 import type { DemoUser } from '@/types';
@@ -135,9 +135,10 @@ export default function ReportsManagementView({ currentUser: _currentUser }: Pro
               {reportType === '4' && 'Laporan Pengawasan & Kepatuhan Batas Waktu Disposisi'}
               {reportType === '5' && 'Laporan Rekapitulasi Volume Naskah per Kode Klasifikasi'}
               {reportType === '6' && 'Laporan Rekapitulasi Riwayat Audit Trail Sistem'}
+              {reportType === '7' && 'Laporan Rekapitulasi Buku Ekspedisi Surat Keluar'}
             </h1>
             <p className="text-xs text-slate-500 font-medium">
-              {startDate && endDate ? `Periode: ${startDate} s/d ${endDate}` : `Periode: Tahun Anggaran ${currentYear}`}
+              {startDate && endDate ? `Periode: ${startDate} s/d ${endDate}` : startDate ? `Periode: Mulai ${startDate}` : endDate ? `Periode: s/d ${endDate}` : `Periode: Tahun Anggaran ${currentYear}`}
             </p>
           </div>
           <div className="text-xs text-slate-500 print:hidden flex items-center gap-2">
@@ -163,6 +164,7 @@ export default function ReportsManagementView({ currentUser: _currentUser }: Pro
             {reportType === '4' && <ReportTableKepatuhan data={data} />}
             {reportType === '5' && <ReportTableKlasifikasi data={data} />}
             {reportType === '6' && <ReportTableAudit data={data} />}
+            {reportType === '7' && <ReportTableEkspedisi data={data} />}
           </div>
         )}
 

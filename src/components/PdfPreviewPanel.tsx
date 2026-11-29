@@ -33,8 +33,9 @@ export default function PdfPreviewPanel({ letter, onClose, onPrint, onEdit, onDe
   const currentUrl = activeDoc === 'disp' && dispUrl ? dispUrl : pdfUrl;
 
   const letterYear = letter.date ? letter.date.slice(0, 4) : '2026';
-  const defaultFolderUrl = getGdriveFolderUrl(letter.direction === 'in' ? 'masuk' : 'keluar', letterYear);
-  const driveUrl = (letter.driveUrl || '').trim().startsWith('http') ? letter.driveUrl! : defaultFolderUrl;
+  const defaultFolderUrl = getGdriveFolderUrl(activeDoc === 'disp' ? 'disposisi' : letter.direction === 'in' ? 'masuk' : 'keluar', letterYear);
+  const rawActiveDrive = activeDoc === 'disp' ? (letter.dispositionDriveUrl || letter.disposition?.driveUrl || '') : (letter.driveUrl || '');
+  const driveUrl = rawActiveDrive.trim().startsWith('http') ? rawActiveDrive.trim() : defaultFolderUrl;
   const viewHash = fitMode === 'page' ? '#view=Fit&zoom=page-fit' : '#view=FitH';
 
   return (
@@ -181,7 +182,7 @@ export default function PdfPreviewPanel({ letter, onClose, onPrint, onEdit, onDe
           className="drive-link text-emerald-800 font-medium flex items-center gap-1"
         >
           <Icon name="shield" size={12} />
-          <span>Buka Cadangan Google Drive</span>
+          <span>{activeDoc === 'disp' ? 'Buka Cadangan Drive (Disposisi)' : 'Buka Cadangan Google Drive'}</span>
         </a>
       </div>
     </Modal>

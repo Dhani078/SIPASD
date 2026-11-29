@@ -5,6 +5,14 @@ Format: `[YYYY-MM-DD] Fitur/Perbaikan - Deskripsi`
 
 ---
 
+## [2026-11-30] Folder Google Drive Disposisi & Sinkronisasi Tautan Cadangan (v2.83.0)
+
+- Folder Google Drive Khusus Disposisi: Membuat folder `Disposisi 2025`, `Disposisi 2026`, dan `Disposisi 2027` sejajar di `sistem magang` serta menghubungkannya pada `constants.ts`, `gdrive.ts`, dan `/api/upload` (`folder === 'disposisi'`).
+- Perbaikan Tautan Cadangan Drive di Pratinjau PDF (`PdfPreviewPanel.tsx`): Saat tab `Scan Lembar Disposisi` aktif, tombol cadangan Google Drive langsung mengarah ke `dispositionDriveUrl` (file scan disposisi), bukan lagi file surat masuk.
+- Form Tambah Klasifikasi (`NewClassificationModal.tsx`): `maxLength` diperluas ke 20 karakter dengan petunjuk format kode Permendagri (`Contoh: 400.4`).
+
+---
+
 ## [2026-11-30] Koreksi NIP Resmi Kadispora & Polesan Presisi Cetak Laporan (v2.82.0)
 
 - NIP Resmi Kepala Dinas: Memperbarui data Pebriadin Hapiz, A.P., M.Si menjadi `NIP. 19750208 199311 1 001` pada cetakan laporan, profil pengguna, seed script, dan TiDB Cloud.

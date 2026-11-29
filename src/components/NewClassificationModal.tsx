@@ -80,13 +80,13 @@ export default function NewClassificationModal({ isOpen, onClose, onAdded }: Pro
                 id="cls-code"
                 type="text"
                 required
-                placeholder="Contoh: 428"
+                placeholder="Contoh: 400.4"
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
                 className="w-full px-3 py-2 text-sm font-mono font-bold text-slate-900 bg-white border border-slate-300 rounded-lg shadow-sm placeholder:text-slate-400 placeholder:font-normal focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none transition"
-                maxLength={10}
+                maxLength={20}
               />
-              <p className="text-[10px] text-slate-400 mt-1">3 digit angka baku</p>
+              <p className="text-[10px] text-slate-400 mt-1">Kode baku Permendagri (maks. 20 karakter)</p>
             </div>
             <div className="sm:col-span-2">
               <label htmlFor="cls-title" className="block text-xs font-semibold text-slate-700 mb-1.5">

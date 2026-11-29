@@ -59,7 +59,7 @@ async function getAccessToken(): Promise<string | null> {
 export async function uploadToGoogleDrive(
   buffer: Buffer,
   fileName: string,
-  folderType: 'masuk' | 'keluar',
+  folderType: 'masuk' | 'keluar' | 'disposisi',
   year: string | number = 2026
 ): Promise<string | null> {
   const token = await getAccessToken();

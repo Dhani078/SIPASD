@@ -71,18 +71,23 @@ export const defaultSampleLetter = {
 export const GDRIVE_FOLDERS = {
   smId: '1deTFD7oICTXkkMs5HzS-bhtZzvCqfW9n',
   skId: '1rgWCFwULt8awBCVIuomy7cELKqEtbdkx',
+  dispId: '18_BuZ_qU5E4rIwyF03_NBhppO3ajQ-GA',
   smUrl: 'https://drive.google.com/drive/folders/1deTFD7oICTXkkMs5HzS-bhtZzvCqfW9n',
   skUrl: 'https://drive.google.com/drive/folders/1rgWCFwULt8awBCVIuomy7cELKqEtbdkx',
+  dispUrl: 'https://drive.google.com/drive/folders/18_BuZ_qU5E4rIwyF03_NBhppO3ajQ-GA',
   fileViewPrefix: 'https://drive.google.com/file/d/',
 };
 
 export const GDRIVE_YEAR_FOLDERS: Record<string, string> = {
   sm_2027: '1yoXQAdEkDldDvRNL6SlmAR0cnN7pYu18',
   sk_2027: '1P6DbjRGRiZP3UpnIsCHBjQzHmuz-w0dl',
+  disp_2027: '1w71_Qbn07fo9DjDMnNqgm8cQzdJD-m6J',
   sm_2026: '1deTFD7oICTXkkMs5HzS-bhtZzvCqfW9n',
   sk_2026: '1rgWCFwULt8awBCVIuomy7cELKqEtbdkx',
+  disp_2026: '18_BuZ_qU5E4rIwyF03_NBhppO3ajQ-GA',
   sm_2025: '1u64297om4a92l3tFB8HBS2Itls3DKUTA',
   sk_2025: '1doEpMbWeoq_fJx-NfAAcJRkGWaKA6UML',
+  disp_2025: '1CnvXymt6PtkxLKyuVnrTJ4eYffSvk24X',
   sm_2024: '1L0Gx0Pkr5jeUJYiOhM305XuxfYxnKhds',
   sk_2024: '1ClmwDS7rcAS0Vi6M3uHJ9CjyYyIHKDa5',
   sm_2023: '1vTw8SbzrpH1Dym3vggRIOYCAG05XhtdL',
@@ -95,12 +100,13 @@ export const GDRIVE_YEAR_FOLDERS: Record<string, string> = {
   sk_2020: '1k_1bA1z4UcSuB8QVCL0ZTObwB6H1eZf0',
 };
 
-export function getGdriveFolderId(type: 'masuk' | 'keluar', year: string | number = 2026): string {
-  const key = `${type === 'masuk' ? 'sm' : 'sk'}_${year}`;
-  return GDRIVE_YEAR_FOLDERS[key] || (type === 'masuk' ? GDRIVE_FOLDERS.smId : GDRIVE_FOLDERS.skId);
+export function getGdriveFolderId(type: 'masuk' | 'keluar' | 'disposisi', year: string | number = 2026): string {
+  const prefix = type === 'masuk' ? 'sm' : type === 'disposisi' ? 'disp' : 'sk';
+  const fallback = type === 'masuk' ? GDRIVE_FOLDERS.smId : type === 'disposisi' ? GDRIVE_FOLDERS.dispId : GDRIVE_FOLDERS.skId;
+  return GDRIVE_YEAR_FOLDERS[`${prefix}_${year}`] || fallback;
 }
 
-export function getGdriveFolderUrl(type: 'masuk' | 'keluar', year: string | number = 2026): string {
+export function getGdriveFolderUrl(type: 'masuk' | 'keluar' | 'disposisi', year: string | number = 2026): string {
   const id = getGdriveFolderId(type, year);
   return `https://drive.google.com/drive/folders/${id}`;
 }

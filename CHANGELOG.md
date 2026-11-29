@@ -8,6 +8,16 @@ Semua perubahan pada proyek **SIPASD (Sistem Informasi Pengelolaan Arsip Surat D
 
 ---
 
+## [2.83.0] - 2026-11-30
+
+### Fixed & Enhanced
+- **Folder Khusus Google Drive `Disposisi 2025/2026/2027` & Sinkronisasi Tautan Cadangan (`constants.ts`, `gdrive.ts`, `api/upload/route.ts`, `PdfPreviewPanel.tsx`)**:
+  * Membuat folder cadangan Google Drive khusus `Disposisi 2025`, `Disposisi 2026`, dan `Disposisi 2027` sejajar di root `sistem magang` agar berkas scan lembar disposisi tersimpan terpisah dan tidak lagi salah masuk ke folder Surat Keluar.
+  * Memperbaiki tombol **"Buka Cadangan Google Drive"** pada `PdfPreviewPanel.tsx` agar mengikuti tab dokumen aktif: saat tab `Scan Lembar Disposisi` aktif, tombol otomatis mengarah ke `dispositionDriveUrl` (atau folder `Disposisi <tahun>`) dengan label **"Buka Cadangan Drive (Disposisi)"**.
+- **Dukungan Penuh Kode Klasifikasi Permendagri Bertitik (`NewClassificationModal.tsx`)**: Memperluas `maxLength` input kode klasifikasi menjadi 20 karakter (setara `VARCHAR(20)` TiDB) dan memperbarui petunjuk contoh menjadi format baku Permendagri (`Contoh: 400.4`).
+
+---
+
 ## [2.82.0] - 2026-11-30
 
 ### Fixed & Polished

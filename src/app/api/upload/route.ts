@@ -74,7 +74,7 @@ export async function POST(request: Request) {
     }
 
     const result = await uploadPdfBuffer(buffer, folder, finalFileName);
-    const gdriveFolderType = folder === 'surat_masuk' ? 'masuk' : 'keluar';
+    const gdriveFolderType = folder === 'surat_keluar' ? 'keluar' : folder === 'disposisi' ? 'disposisi' : 'masuk';
     const rawYear = String(formData.get('year') || '2026').slice(0, 4);
     const yearStr = /^20\d{2}$/.test(rawYear) ? rawYear : '2026';
     const driveUrl = await uploadToGoogleDrive(buffer, finalFileName, gdriveFolderType, yearStr);

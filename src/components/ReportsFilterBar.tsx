@@ -27,7 +27,7 @@ export default function ReportsFilterBar({
       <div className="flex flex-col md:flex-row gap-4 justify-between items-start md:items-center">
         <div className="space-y-1">
           <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-            <Icon name="chart" size={18} /> Pusat Laporan &amp; Keluaran Sistem (6 Format Laporan)
+            <Icon name="chart" size={18} /> Pusat Laporan &amp; Keluaran Sistem (7 Format Laporan)
           </h2>
           <p className="text-xs text-slate-500">Pilih format laporan baku untuk mencetak berkas fisik atau mengekspor rekapitulasi data.</p>
         </div>

@@ -46,8 +46,14 @@ export async function POST(request: Request) {
     const kode = String(body.kode || '').trim().replace(/[<>]/g, '');
     const nama = String(body.nama_klasifikasi || body.title || '').trim().replace(/[<>]/g, '');
     const uraian = String(body.uraian || body.desc || '').trim().replace(/[<>]/g, '');
-    const retAktif = Number(body.retensi_aktif_tahun) || 2;
-    const retInaktif = Number(body.retensi_inaktif_tahun) || 5;
+    const rawAktif = Number(body.retensi_aktif_tahun);
+    const rawInaktif = Number(body.retensi_inaktif_tahun);
+    if ((body.retensi_aktif_tahun !== undefined && (Number.isNaN(rawAktif) || rawAktif < 0 || rawAktif > 50)) ||
+        (body.retensi_inaktif_tahun !== undefined && (Number.isNaN(rawInaktif) || rawInaktif < 0 || rawInaktif > 50))) {
+      return NextResponse.json({ success: false, message: 'Masa retensi harus berupa angka antara 0 hingga 50 tahun.' }, { status: 400 });
+    }
+    const retAktif = body.retensi_aktif_tahun !== undefined ? Math.floor(rawAktif) : 2;
+    const retInaktif = body.retensi_inaktif_tahun !== undefined ? Math.floor(rawInaktif) : 5;
 
     if (!kode || !nama) {
       return NextResponse.json({ success: false, message: 'Kode dan nama klasifikasi wajib diisi.' }, { status: 400 });

@@ -104,8 +104,8 @@ export default function SipasdApp({
 
   const title = page === 'dashboard' ? 'Beranda Eksekutif' : page === 'profile' ? 'Profil Pengguna' : groups.flatMap((g) => g.items).find((i) => i[2] === page)?.[0] ?? 'Beranda Eksekutif';
   const visible = filterLetters(letters, page, filters);
-  const inCount = letters.length > 0 ? letters.filter((l) => l.direction === 'in').length : (initialCounts?.in ?? 174);
-  const outCount = letters.length > 0 ? letters.filter((l) => l.direction === 'out').length : (initialCounts?.out ?? 260);
+  const inCount = letters.length > 0 ? letters.filter((l) => l.direction === 'in').length : (initialCounts?.in ?? 0);
+  const outCount = letters.length > 0 ? letters.filter((l) => l.direction === 'out').length : (initialCounts?.out ?? 0);
 
   const onSaveLetter = async (record: Omit<LetterRecord, 'id'>, file?: File, dispFile?: File, onProgress?: (p: UploadProgress) => void) => {
     const saved = await handleSave(record, file, dispFile, onProgress);

@@ -14,11 +14,12 @@ interface Props {
   letters: LetterRecord[];
   onSelect: (letter: LetterRecord) => void;
   onSelectDisp?: (letter: LetterRecord) => void;
+  onPrint?: (letter: LetterRecord) => void;
   onEdit?: (letter: LetterRecord) => void;
   onExport: () => void;
 }
 
-export default function DispositionHistoryView({ letters, onSelect, onSelectDisp, onEdit, onExport }: Props) {
+export default function DispositionHistoryView({ letters, onSelect, onSelectDisp, onPrint, onEdit, onExport }: Props) {
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
   const [yearFilter, setYearFilter] = useState('');
@@ -166,7 +167,7 @@ export default function DispositionHistoryView({ letters, onSelect, onSelectDisp
                     </td>
                     <td>
                       <div className="row-actions">
-                        <DispositionRowMenu letter={letter} onSelect={onSelect} onSelectDisp={onSelectDisp} onEdit={onEdit} />
+                        <DispositionRowMenu letter={letter} onSelect={onSelect} onSelectDisp={onSelectDisp} onPrint={onPrint} onEdit={onEdit} />
                       </div>
                     </td>
                   </tr>

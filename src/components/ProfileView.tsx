@@ -56,7 +56,7 @@ export default function ProfileView({ user, onNavigate, onLogout }: Props) {
             <div className="flex flex-wrap gap-4 mt-4 pt-3 border-t border-emerald-700/60 text-xs text-emerald-100">
               {(user.username === 'developer' || user.label === 'Developer') && (
                 <div>
-                  <span className="text-emerald-300">NIP BKN:</span>{' '}
+                  <span className="text-emerald-300">{/^\d{18}$/.test((user.nip || '').replace(/\s+/g, '')) ? 'NIP BKN:' : 'NIM / ID:'}</span>{' '}
                   <span className="font-mono font-bold text-white tracking-wider">{formatNip(user.nip)}</span>
                 </div>
               )}

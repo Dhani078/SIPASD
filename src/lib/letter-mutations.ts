@@ -147,10 +147,10 @@ export async function updateLetter(
   direction: 'in' | 'out' = 'in'
 ): Promise<boolean> {
   const isIn = direction === 'in';
-  const row = await queryOne<any>(
+  const row = await queryOne<{ id: string; cloudinary_public_id?: string | null }>(
     isIn
-      ? 'SELECT id FROM arsip_surat_masuk WHERE id = ? OR nomor_agenda = ? OR SUBSTRING_INDEX(nomor_agenda, \'/\', 1) = ?'
-      : 'SELECT id FROM arsip_surat_keluar WHERE id = ? OR nomor_agenda = ? OR SUBSTRING_INDEX(nomor_agenda, \'/\', 1) = ?',
+      ? 'SELECT id, cloudinary_public_id FROM arsip_surat_masuk WHERE id = ? OR nomor_agenda = ? OR SUBSTRING_INDEX(nomor_agenda, \'/\', 1) = ?'
+      : 'SELECT id, cloudinary_public_id FROM arsip_surat_keluar WHERE id = ? OR nomor_agenda = ? OR SUBSTRING_INDEX(nomor_agenda, \'/\', 1) = ?',
     [id, id, id]
   );
   if (!row) return false;
@@ -182,6 +182,9 @@ export async function updateLetter(
       'UPDATE arsip_surat_keluar SET nomor_surat = COALESCE(?, nomor_surat), tujuan_instansi = COALESCE(?, tujuan_instansi), perihal = COALESCE(?, perihal), tanggal_surat = COALESCE(?, tanggal_surat), tanggal_diterbitkan = COALESCE(?, tanggal_diterbitkan), kode_klasifikasi_id = COALESCE(?, kode_klasifikasi_id), bidang_pemrakarsa_id = COALESCE(?, bidang_pemrakarsa_id), venue = CASE WHEN ? = 1 THEN ? ELSE venue END, file_url = COALESCE(?, file_url), cloudinary_public_id = COALESCE(?, cloudinary_public_id), drive_url = COALESCE(?, drive_url), file_name_original = COALESCE(?, file_name_original) WHERE id = ?',
       [data.number ?? null, data.origin ?? null, data.subject ?? null, data.date ?? null, data.receivedDate ?? null, kId, pId, cleanVenue !== undefined ? 1 : 0, cleanVenue ?? null, data.fileUrl ?? null, data.cloudinaryPublicId ?? null, data.driveUrl ?? null, data.fileName ?? null, row.id]
     );
+  }
+  if (data.cloudinaryPublicId && row.cloudinary_public_id && data.cloudinaryPublicId !== row.cloudinary_public_id) {
+    await deletePdf(row.cloudinary_public_id).catch(() => false);
   }
   return true;
 }

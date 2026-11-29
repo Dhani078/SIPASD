@@ -8,6 +8,17 @@ Semua perubahan pada proyek **SIPASD (Sistem Informasi Pengelolaan Arsip Surat D
 
 ---
 
+## [2.81.0] - 2026-11-30
+
+### Security, Fixed & Polish (Final Human E2E Audit Sign-Off)
+- **Penghapusan Kebocoran Signed URL Cloudinary pada Proxy PDF (`src/app/api/pdf/route.ts`)**: Menghapus fallback `HTTP 307` redirect ke signed URL Cloudinary saat dokumen tidak ditemukan atau gagal diambil, diganti dengan respons JSON `404`/`502` aman tanpa mengekspos `api_key` maupun `signature`.
+- **Perbaikan Format Identitas NIP ASN vs NIM (`src/components/UsersManagementView.tsx`, `src/components/ProfileView.tsx`)**: Menormalisasi spasi sebelum memeriksa panjang 18 digit angka NIP BKN sehingga seluruh pejabat ASN (termasuk Kepala Dinas) tampil tepat dengan label `NIP:` di Manajemen Pengguna, dan akun mahasiswa/developer tampil tepat dengan label `NIM / ID:` di Kartu Profil.
+- **Pembersihan Berkas Cloudinary Lama saat Edit Arsip (`src/lib/letter-mutations.ts`)**: Menghapus `cloudinary_public_id` lama secara otomatis setelah berkas pengganti berhasil disimpan di TiDB Cloud guna mencegah penumpukan berkas yatim.
+- **Keandalan & Konsistensi UI Laporan (`src/components/ReportsFilterBar.tsx`, `src/components/ReportsManagementView.tsx`)**: Memperbarui judul header menjadi `(7 Format Laporan)`, mengosongkan state stale saat respons API gagal (`!json.success`), dan menampilkan banner pesan error yang jelas.
+- **Klasifikasi Dinamis, Pintasan Disposisi & Validasi Retensi (`src/components/EditLetterModal.tsx`, `src/components/DispositionHistoryView.tsx`, `src/components/DispositionRowMenu.tsx`, `src/components/ReferenceViews.tsx`, `src/app/api/classification/route.ts`, `src/components/SipasdApp.tsx`)**: Menyinkronkan dropdown klasifikasi pada modal edit dengan `/api/classification`, menambahkan pintasan langsung `Cetak Disposisi` pada menu baris Riwayat Disposisi, menolak nilai retensi negatif/berlebih (`0-50 tahun`), dan membersihkan fallback angka statis pada state awal.
+
+---
+
 ## [2.80.0] - 2026-11-30
 
 ### Enhanced & Fixed

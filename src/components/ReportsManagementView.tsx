@@ -20,7 +20,7 @@ export default function ReportsManagementView({ currentUser: _currentUser }: Pro
   const [statusFilter, setStatusFilter] = useState<string>('SEMUA');
   const [actionFilter, setActionFilter] = useState<string>('SEMUA');
   const [divisionFilter, setDivisionFilter] = useState<string>('');
-  const [loading, setLoading] = useState<boolean>(true);
+  const [loading, setLoading] = useState<boolean>(true), [errMsg, setErrMsg] = useState<string>('');
   const [data, setData] = useState<Record<string, unknown>[]>([]);
   const [summary, setSummary] = useState<Record<string, unknown> | null>(null);
   const [reloadKey, setReloadKey] = useState<number>(0);
@@ -49,7 +49,7 @@ export default function ReportsManagementView({ currentUser: _currentUser }: Pro
   useEffect(() => {
     let ignore = false;
     async function load() {
-      setLoading(true);
+      setLoading(true); setErrMsg('');
       try {
         const p = new URLSearchParams();
         p.set('type', reportType);
@@ -61,12 +61,14 @@ export default function ReportsManagementView({ currentUser: _currentUser }: Pro
 
         const res = await fetch(`/api/reports?${p.toString()}`);
         const json = await res.json();
-        if (!ignore && json.success) {
+        if (!ignore && res.ok && json.success) {
           setData(json.data || []);
           setSummary(json.summary || null);
+        } else if (!ignore) {
+          setData([]); setSummary(null); setErrMsg(json.error || 'Gagal memuat data laporan kearsipan.');
         }
       } catch {
-        if (!ignore) setData([]);
+        if (!ignore) { setData([]); setSummary(null); setErrMsg('Koneksi ke server laporan terganggu.'); }
       } finally {
         if (!ignore) setLoading(false);
       }
@@ -89,25 +91,11 @@ export default function ReportsManagementView({ currentUser: _currentUser }: Pro
     <div className="space-y-6">
       <style>{`@media print { @page { size: landscape; margin: 8mm 10mm; } }`}</style>
       <ReportsFilterBar
-        reportType={reportType}
-        setReportType={setReportType}
-        periodPreset={periodPreset}
-        onPresetChange={handlePresetChange}
-        startDate={startDate}
-        setStartDate={setStartDate}
-        endDate={endDate}
-        setEndDate={setEndDate}
-        statusFilter={statusFilter}
-        setStatusFilter={setStatusFilter}
-        actionFilter={actionFilter}
-        setActionFilter={setActionFilter}
-        divisionFilter={divisionFilter}
-        setDivisionFilter={setDivisionFilter}
-        onRefresh={() => setReloadKey((k) => k + 1)}
-        onExportExcel={handleExportExcel}
-        loading={loading}
-        dataCount={data.length}
-        onPrint={() => window.print()}
+        reportType={reportType} setReportType={setReportType} periodPreset={periodPreset} onPresetChange={handlePresetChange}
+        startDate={startDate} setStartDate={setStartDate} endDate={endDate} setEndDate={setEndDate}
+        statusFilter={statusFilter} setStatusFilter={setStatusFilter} actionFilter={actionFilter} setActionFilter={setActionFilter}
+        divisionFilter={divisionFilter} setDivisionFilter={setDivisionFilter} onRefresh={() => setReloadKey((k) => k + 1)}
+        onExportExcel={handleExportExcel} loading={loading} dataCount={data.length} onPrint={() => window.print()}
       />
 
       <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm print:border-none print:shadow-none print:p-0">
@@ -150,6 +138,10 @@ export default function ReportsManagementView({ currentUser: _currentUser }: Pro
           <div className="py-12 text-center text-xs text-slate-400 print:hidden">
             <span className="inline-block w-5 h-5 border-2 border-emerald-600 border-t-transparent rounded-full animate-spin mb-2" />
             <p>Memuat data laporan kearsipan...</p>
+          </div>
+        ) : errMsg ? (
+          <div className="py-10 text-center text-xs text-rose-700 bg-rose-50/70 border border-rose-200 rounded-lg print:hidden">
+            <p className="font-semibold">{errMsg}</p>
           </div>
         ) : data.length === 0 ? (
           <div className="py-12 text-center text-xs text-slate-400 print:text-slate-600">

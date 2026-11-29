@@ -101,7 +101,7 @@ export function ReferenceViews({
     return <DistributionView letters={letters} onExport={onExport} />;
 
   if (page === 'history')
-    return <DispositionHistoryView letters={letters} onSelect={onSelect} onSelectDisp={onSelectDisp} onEdit={onEdit} onExport={onExport} />;
+    return <DispositionHistoryView letters={letters} onSelect={onSelect} onSelectDisp={onSelectDisp} onPrint={onPrint} onEdit={onEdit} onExport={onExport} />;
 
   if (page === 'agenda')
     return <AgendaRegisterView letters={letters} onSelect={onSelect} onPrint={onPrint} onExport={onExport} />;

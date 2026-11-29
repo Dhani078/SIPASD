@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { useId, useState, useEffect } from 'react';
 import Modal from './Modal';
 import Icon from './Icon';
 import UploadProgressBar from './UploadProgressBar';
@@ -21,6 +21,7 @@ export default function EditLetterModal({ letter, onClose, onSave }: Props) {
   const [receivedDate, setReceivedDate] = useState(letter.receivedDate || letter.date);
   const [type, setType] = useState<Urgency>(letter.type), [division, setDivision] = useState(letter.division || 'Sekretariat');
   const [classification, setClassification] = useState(letter.classification || '005');
+  const [classList, setClassList] = useState<Array<[string, string]>>(() => classifications.map(([c, n]) => [c, n]));
   const [venue, setVenue] = useState(letter.venue || '-');
   const [official, setOfficial] = useState(letter.disposition?.official || 'Pebriadin Hapiz, AP, M.Si');
   const [dispStatus, setDispStatus] = useState<DispStatus>(letter.disposition?.status || 'PROSES');
@@ -28,6 +29,12 @@ export default function EditLetterModal({ letter, onClose, onSave }: Props) {
   const [file, setFile] = useState<File | null>(null), [dispFile, setDispFile] = useState<File | null>(null);
   const [saving, setSaving] = useState(false), [err, setErr] = useState(''), [prog, setProg] = useState<UploadProgress | null>(null);
   const uid = useId();
+
+  useEffect(() => {
+    fetch('/api/classification').then((r) => r.json()).then((res) => {
+      if (res.success && Array.isArray(res.data) && res.data.length > 0) setClassList(res.data.map((r: { kode: string; nama_klasifikasi: string }) => [String(r.kode), String(r.nama_klasifikasi)]));
+    }).catch(() => {});
+  }, []);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -101,7 +108,7 @@ export default function EditLetterModal({ letter, onClose, onSave }: Props) {
             <div>
               <label htmlFor={`${uid}-cls`} className="block font-semibold mb-1.5 text-slate-700">Klasifikasi Arsip</label>
               <select id={`${uid}-cls`} value={classification} onChange={(e) => setClassification(e.target.value)} className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs focus:border-emerald-600 outline-none">
-                {classifications.map(([c, n]) => <option key={c} value={c}>{c} - {n}</option>)}
+                {classList.map(([c, n]) => <option key={c} value={c}>{c} - {n}</option>)}
               </select>
             </div>
             <div>

@@ -5,6 +5,15 @@ Format: `[YYYY-MM-DD] Fitur/Perbaikan - Deskripsi`
 
 ---
 
+## [2026-11-30] Final Human E2E Audit Sign-Off & Hardening Rilis (v2.81.0)
+
+- Proxy PDF (`/api/pdf`): Menghapus fallback redirect 307 ke signed URL Cloudinary yang berpotensi mengekspos `api_key`/`signature`; berkas tidak ditemukan kini membalas HTTP 404 JSON bersih.
+- Identitas NIP ASN vs NIM (`UsersManagementView.tsx`, `ProfileView.tsx`): Normalisasi spasi 18 digit NIP BKN sehingga Kadispora & seluruh ASN berlabel `NIP:`, sedangkan mahasiswa/developer berlabel `NIM / ID:`.
+- Pembersihan Orphan Cloudinary (`letter-mutations.ts`): Berkas Cloudinary lama otomatis dihapus saat petugas mengganti lampiran lewat modal Edit Arsip.
+- Pusat Laporan & UX: Label judul diperbarui ke `(7 Format Laporan)`, error API laporan kini mengosongkan data stale dan menampilkan pesan galat, dropdown klasifikasi Edit Arsip dinamis dari `/api/classification`, pintasan `Cetak Disposisi` hadir langsung di menu baris Riwayat Disposisi, dan validasi retensi klasifikasi (0-50 tahun) ditegakkan.
+
+---
+
 ## [2026-11-30] Penyempurnaan Pusat Laporan Eksekutif (7 Laporan SPBE Siap Bimbingan - v2.80.0)
 
 - Laporan 5 (Volume Klasifikasi): Menampilkan akumulasi gabungan Surat Masuk + Surat Keluar + Total Naskah (174 + 262 = 436 berkas) pada tampilan web, cetak PDF, dan ekspor Excel.

@@ -8,10 +8,11 @@ interface Props {
   letter: LetterRecord;
   onSelect: (letter: LetterRecord) => void;
   onSelectDisp?: (letter: LetterRecord) => void;
+  onPrint?: (letter: LetterRecord) => void;
   onEdit?: (letter: LetterRecord) => void;
 }
 
-export default function DispositionRowMenu({ letter, onSelect, onSelectDisp, onEdit }: Props) {
+export default function DispositionRowMenu({ letter, onSelect, onSelectDisp, onPrint, onEdit }: Props) {
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -75,6 +76,20 @@ export default function DispositionRowMenu({ letter, onSelect, onSelectDisp, onE
             <span className="text-emerald-700"><Icon name="eye" size={14} /></span>
             <span>Lihat Naskah Surat</span>
           </button>
+
+          {onPrint && (
+            <button
+              type="button"
+              className="w-full flex items-center gap-2.5 px-3 py-2 text-xs text-slate-700 hover:bg-slate-50 text-left transition-colors cursor-pointer"
+              onClick={() => {
+                setOpen(false);
+                onPrint(letter);
+              }}
+            >
+              <span className="text-emerald-700"><Icon name="print" size={14} /></span>
+              <span>Cetak Disposisi</span>
+            </button>
+          )}
 
           {onEdit && (
             <button

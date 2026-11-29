@@ -12,8 +12,12 @@ export default async function LaporanRoute() {
     redirect('/login');
   }
 
-  // Khusus Akun Developer Resmi
-  if (session.username !== 'developer') {
+  // Otorisasi Laporan Eksekutif: Developer, Administrator IT, dan Pimpinan (Kadispora)
+  const canAccessReports =
+    session.username === 'developer' ||
+    session.username === 'admin' ||
+    session.role === 'PIMPINAN';
+  if (!canAccessReports) {
     redirect('/dashboard');
   }
 

@@ -13,10 +13,8 @@ export async function GET() {
     const list = await getAllClassifications();
     return NextResponse.json({ success: true, data: list });
   } catch (err: unknown) {
-    return NextResponse.json(
-      { success: false, message: err instanceof Error ? err.message : 'Gagal memuat klasifikasi' },
-      { status: 500 }
-    );
+    console.error('API Classification GET error:', err);
+    return NextResponse.json({ success: false, message: 'Gagal memuat klasifikasi arsip' }, { status: 500 });
   }
 }
 
@@ -73,8 +71,11 @@ export async function POST(request: Request) {
       data: created,
     });
   } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : 'Gagal menambahkan kode klasifikasi.';
-    const isConflict = msg.includes('sudah terdaftar');
-    return NextResponse.json({ success: false, message: msg }, { status: isConflict ? 409 : 500 });
+    const msg = err instanceof Error ? err.message : '';
+    if (msg.includes('sudah terdaftar')) {
+      return NextResponse.json({ success: false, message: msg }, { status: 409 });
+    }
+    console.error('API Classification POST error:', err);
+    return NextResponse.json({ success: false, message: 'Gagal menambahkan kode klasifikasi.' }, { status: 500 });
   }
 }

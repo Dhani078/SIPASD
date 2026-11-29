@@ -27,6 +27,9 @@ export async function GET() {
     if (!session) {
       return NextResponse.json({ success: false, message: 'Akses ditolak. Sesi tidak ditemukan.' }, { status: 401 });
     }
+    if (session.username === 'magang_masuk') {
+      return NextResponse.json({ success: false, message: 'Akses ditolak. Akun Magang Surat Masuk tidak berhak mengakses ekspedisi surat keluar.' }, { status: 403 });
+    }
 
     const rows = await query<ExpeditionRow>(
       'SELECT e.id, e.surat_keluar_id, e.tanggal_kirim, e.kurir_pengirim, e.penerima_nama, ' +
@@ -52,6 +55,9 @@ export async function POST(request: Request) {
     const session = await getSession();
     if (!session) {
       return NextResponse.json({ success: false, message: 'Akses ditolak. Sesi tidak ditemukan.' }, { status: 401 });
+    }
+    if (session.username === 'magang_masuk') {
+      return NextResponse.json({ success: false, message: 'Akses ditolak. Akun Magang Surat Masuk tidak berhak mengakses ekspedisi surat keluar.' }, { status: 403 });
     }
     if (session.role !== 'SUPER_ADMIN' && session.role !== 'PETUGAS_ARSIP') {
       return NextResponse.json({ success: false, message: 'Akses ditolak. Peran tidak memiliki izin mencatat ekspedisi.' }, { status: 403 });
@@ -99,7 +105,6 @@ export async function POST(request: Request) {
     });
   } catch (error: unknown) {
     console.error('API Expedition POST error:', error);
-    const message = error instanceof Error ? error.message : 'Gagal menyimpan catatan ekspedisi';
-    return NextResponse.json({ success: false, message }, { status: 500 });
+    return NextResponse.json({ success: false, message: 'Gagal menyimpan catatan ekspedisi' }, { status: 500 });
   }
 }

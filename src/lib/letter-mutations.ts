@@ -25,15 +25,17 @@ export async function insertNewLetter(
 
     if (data.direction === 'in') {
       const receivedDate = data.receivedDate || data.disposition?.date || data.date || dateStr;
+      const recYear = parseInt(String(receivedDate).slice(0, 4), 10);
+      const slotYear = !isNaN(recYear) && recYear >= 2000 && recYear <= 2200 ? recYear : year;
       const [rows] = await conn.query<any[]>(
         'SELECT nomor_agenda FROM arsip_surat_masuk WHERE nomor_agenda LIKE ? FOR UPDATE',
-        [`%/${year}`]
+        [`%/${slotYear}`]
       );
       const nomorAgenda = calculateNextWorkdayAgenda(receivedDate, 'in', rows.map((r) => r.nomor_agenda)).agendaNumber;
 
       await conn.query(
         'INSERT INTO arsip_surat_masuk (id, nomor_agenda, nomor_surat, tanggal_surat, tanggal_diterima, asal_instansi, perihal, ringkasan_isi, sifat_surat, kode_klasifikasi_id, venue, file_url, cloudinary_public_id, drive_url, file_name_original, indexed_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
-        [id, nomorAgenda, data.number, data.date, receivedDate, data.origin, data.subject, data.subject, data.type.toUpperCase(), kId, cleanVenue, data.fileUrl || '', data.cloudinaryPublicId || null, data.driveUrl || getGdriveFolderUrl('masuk', year), data.fileName || `${nomorAgenda.replace(/\//g, '_')}.pdf`, userId]
+        [id, nomorAgenda, data.number, data.date, receivedDate, data.origin, data.subject, data.subject, data.type.toUpperCase(), kId, cleanVenue, data.fileUrl || '', data.cloudinaryPublicId || null, data.driveUrl || getGdriveFolderUrl('masuk', slotYear), data.fileName || `${nomorAgenda.replace(/\//g, '_')}.pdf`, userId]
       );
 
       const dispId = randomUUID();
@@ -52,9 +54,11 @@ export async function insertNewLetter(
       return { agendaNumber: nomorAgenda, id };
     } else {
       const issuedDate = data.receivedDate || data.date || dateStr;
+      const issYear = parseInt(String(issuedDate).slice(0, 4), 10);
+      const slotYear = !isNaN(issYear) && issYear >= 2000 && issYear <= 2200 ? issYear : year;
       const [rows] = await conn.query<any[]>(
         'SELECT nomor_agenda, nomor_urut FROM arsip_surat_keluar WHERE tahun = ? FOR UPDATE',
-        [year]
+        [slotYear]
       );
       const nomorAgenda = calculateNextWorkdayAgenda(issuedDate, 'out', rows.map((r) => r.nomor_agenda)).agendaNumber;
       const nextUrut = rows.reduce((max, r) => Math.max(max, Number(r.nomor_urut || 0)), 0) + 1;
@@ -62,7 +66,7 @@ export async function insertNewLetter(
 
       await conn.query(
         'INSERT INTO arsip_surat_keluar (id, nomor_agenda, nomor_surat, nomor_urut, tahun, kode_klasifikasi_id, bidang_pemrakarsa_id, venue, tanggal_surat, tanggal_diterbitkan, tujuan_instansi, perihal, ringkasan_isi, file_url, cloudinary_public_id, drive_url, file_name_original, indexed_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
-        [id, nomorAgenda, data.number, nextUrut, year, kId, pId, cleanVenue, data.date, issuedDate, data.origin, data.subject, data.subject, data.fileUrl || '', data.cloudinaryPublicId || null, data.driveUrl || getGdriveFolderUrl('keluar', year), data.fileName || `${nomorAgenda.replace(/\//g, '_')}.pdf`, userId]
+        [id, nomorAgenda, data.number, nextUrut, slotYear, kId, pId, cleanVenue, data.date, issuedDate, data.origin, data.subject, data.subject, data.fileUrl || '', data.cloudinaryPublicId || null, data.driveUrl || getGdriveFolderUrl('keluar', slotYear), data.fileName || `${nomorAgenda.replace(/\//g, '_')}.pdf`, userId]
       );
 
       await conn.commit();

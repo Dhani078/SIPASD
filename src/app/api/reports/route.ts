@@ -11,9 +11,13 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
-  // Restriksi Keras: Khusus Developer
-  if (session.username !== 'developer') {
-    return NextResponse.json({ error: 'Forbidden: Khusus Akun Developer' }, { status: 403 });
+  // Otorisasi Laporan Eksekutif: Developer, Administrator IT, dan Pimpinan (Kadispora)
+  const canAccessReports =
+    session.username === 'developer' ||
+    session.username === 'admin' ||
+    session.role === 'PIMPINAN';
+  if (!canAccessReports) {
+    return NextResponse.json({ error: 'Forbidden: Khusus Pimpinan, Administrator IT, dan Developer' }, { status: 403 });
   }
 
   const { searchParams } = new URL(req.url);
@@ -73,7 +77,7 @@ export async function GET(req: NextRequest) {
         return NextResponse.json({ error: 'Tipe laporan tidak valid' }, { status: 400 });
     }
   } catch (err: unknown) {
-    const errorMsg = err instanceof Error ? err.message : String(err);
-    return NextResponse.json({ error: errorMsg }, { status: 500 });
+    console.error('API Reports GET error:', err);
+    return NextResponse.json({ error: 'Gagal memuat data laporan kearsipan' }, { status: 500 });
   }
 }

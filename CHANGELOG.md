@@ -8,6 +8,20 @@ Semua perubahan pada proyek **SIPASD (Sistem Informasi Pengelolaan Arsip Surat D
 
 ---
 
+## [2.79.0] - 2026-11-30
+
+### Security, Fixed & Release Sign-Off
+- **Validasi Audit Rilis Hydrogen & Hardening Adversarial Neon (Siap Rilis Produksi `sipasd.my.id`)**:
+  * **Otorisasi Pusat Laporan Eksekutif (`src/app/api/reports/route.ts`, `src/app/laporan/page.tsx`, `src/components/Sidebar.tsx`, `src/components/ReferenceViews.tsx`)**: Membuka akses 6 Laporan Eksekutif SPBE bagi Kepala Dinas (`kadis` / `PIMPINAN`) dan Administrator IT (`admin`) selain `developer`, sambil mempertahankan isolasi peran `pengarsip` dan magang.
+  * **Pengamanan Cache & Isolasi Proxy PDF (`src/app/api/pdf/route.ts`)**: Mengubah header `Cache-Control` dari `public, s-maxage=3600` menjadi `private, max-age=3600, must-revalidate` guna mencegah kebocoran dokumen terautentikasi di shared CDN, serta menambahkan isolasi folder untuk `magang_masuk` dan `magang_keluar`.
+  * **Penutupan Celah Bypass RBAC Mutasi & Ekspedisi (`src/app/api/letters/route.ts`, `src/app/api/expedition/route.ts`)**: Menormalisasi parameter `direction` sebelum pemeriksaan RBAC pada `POST`/`PUT` surat (menutup bypass `PUT` tanpa `direction` oleh `magang_keluar`) dan memblokir `magang_masuk` pada `GET`/`POST /api/expedition`.
+  * **Validasi Whitelist Folder & Tahun Unggah (`src/app/api/upload/route.ts`)**: Menegakkan validasi runtime folder Cloudinary (`surat_masuk`, `surat_keluar`, `disposisi`), isolasi peran magang per folder, dan sanitasi parameter tahun 4 digit.
+  * **Sanitasi Error Internal HTTP 500**: Menghilangkan kebocoran `error.message` database mentah pada 9 endpoint API (`/api/audit`, `/api/reports`, `/api/letters`, `/api/expedition`, `/api/users`, `/api/upload`, `/api/pdf`, `/api/classification`, `/api/ai/suggest`).
+  * **Konsistensi Tahun Penguncian Slot Agenda (`src/lib/letter-mutations.ts`)**: Menyelaraskan partisi tahun kunci `FOR UPDATE` dengan `receivedDate` (Surat Masuk) dan `issuedDate` (Surat Keluar) agar aman untuk naskah lintas pergantian tahun.
+  * **Pembaruan Skrip Regresi E2E (`scripts/audit_e2e_optional_file.py`)**: Menyesuaikan selektor modal baru (`.modal-overlay form`, `Ubah Arsip Agenda`, `Belum Ada Berkas`) sehingga seluruh suite E2E Chrome kembali 100% lulus.
+
+---
+
 ## [2.78.0] - 2026-11-27
 
 ### Security

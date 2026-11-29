@@ -41,7 +41,7 @@ export async function GET() {
 
     return NextResponse.json({ success: true, logs });
   } catch (error: unknown) {
-    const details = error instanceof Error ? error.message : 'Unknown error';
-    return NextResponse.json({ error: 'Gagal memuat jejak audit', details }, { status: 500 });
+    console.error('API Audit GET error:', error);
+    return NextResponse.json({ error: 'Gagal memuat jejak audit' }, { status: 500 });
   }
 }

@@ -45,6 +45,12 @@ export async function GET(request: Request) {
         { status: 400 }
       );
     }
+    if (session.username === 'magang_masuk' && cleanPublicId.startsWith('sipasd/surat_keluar/')) {
+      return NextResponse.json({ success: false, message: 'Akses ditolak. Akun Magang Surat Masuk tidak berhak membuka berkas Surat Keluar.' }, { status: 403 });
+    }
+    if (session.username === 'magang_keluar' && (cleanPublicId.startsWith('sipasd/surat_masuk/') || cleanPublicId.startsWith('sipasd/disposisi/'))) {
+      return NextResponse.json({ success: false, message: 'Akses ditolak. Akun Magang Surat Keluar tidak berhak membuka berkas Surat Masuk.' }, { status: 403 });
+    }
 
     let downloadFilename = 'naskah-dinas.pdf';
     if (requestedName) {
@@ -71,7 +77,7 @@ export async function GET(request: Request) {
             'Content-Type': 'application/pdf',
             'Content-Disposition': `inline; filename="${downloadFilename}"; filename*=UTF-8''${encodedName}`,
             'X-Frame-Options': 'SAMEORIGIN',
-            'Cache-Control': 'public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400',
+            'Cache-Control': 'private, max-age=3600, must-revalidate',
           },
         });
       }
@@ -80,13 +86,12 @@ export async function GET(request: Request) {
     }
 
     const response = NextResponse.redirect(signedUrl, 307);
-    response.headers.set('Cache-Control', 'public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400');
+    response.headers.set('Cache-Control', 'private, max-age=3600, must-revalidate');
     return response;
   } catch (error: unknown) {
     console.error('API PDF Proxy error:', error);
-    const message = error instanceof Error ? error.message : 'Gagal memuat dokumen PDF.';
     return NextResponse.json(
-      { success: false, message },
+      { success: false, message: 'Gagal memuat dokumen PDF.' },
       { status: 500 }
     );
   }

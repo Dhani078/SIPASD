@@ -22,6 +22,7 @@ export default function Sidebar({
 }) {
   const isDeveloper = user.username === 'developer' || user.label === 'Developer';
   const isAdmin = isDeveloper || user.label === 'Super Admin' || user.username === 'admin';
+  const canViewReports = isAdmin || user.username === 'kadis' || user.label === 'Kadispora';
   const isMagangMasuk = user.username === 'magang_masuk' || user.label === 'Magang Surat Masuk';
   const isMagangKeluar = user.username === 'magang_keluar' || user.label === 'Magang Surat Keluar';
 
@@ -44,7 +45,7 @@ export default function Sidebar({
       <nav className="side-nav">
         {groups.map((g) => {
           const visibleItems = g.items.filter(([, , id]) => {
-            if (id === 'reports' && !isDeveloper) return false;
+            if (id === 'reports' && !canViewReports) return false;
             if ((id === 'users' || id === 'audit') && !isAdmin) return false;
             if (isMagangMasuk && (id === 'out' || id === 'distribution' || id === 'classification')) return false;
             if (isMagangKeluar && (id === 'in' || id === 'history' || id === 'classification')) return false;

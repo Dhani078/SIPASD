@@ -5,6 +5,16 @@ Format: `[YYYY-MM-DD] Fitur/Perbaikan - Deskripsi`
 
 ---
 
+## [2026-11-30] Hardening Keamanan Rilis Produksi & Validasi Audit End-to-End (v2.79.0)
+
+- Otorisasi Laporan Eksekutif: Membuka akses Pusat Laporan Eksekutif bagi Kepala Dinas (`kadis`) dan Administrator IT (`admin`) selain `developer`, dengan isolasi peran operasional tetap terjaga.
+- Keamanan Proxy PDF & CDN: Mengubah `Cache-Control` `/api/pdf` ke `private, max-age=3600, must-revalidate` serta membatasi akses folder antar akun magang.
+- Penutupan Celah RBAC API: Normalisasi `direction` sebelum guard RBAC pada `/api/letters` (`POST`/`PUT`), blokir `magang_masuk` di `GET`/`POST /api/expedition`, dan validasi whitelist runtime folder pada `/api/upload`.
+- Sanitasi Respons HTTP 500: Mengganti pesan galat database mentah dengan pesan aman generik pada seluruh endpoint API.
+- Sinkronisasi Tahun Slot Agenda & E2E Regresi: Penyelarasan tahun penguncian `FOR UPDATE` dengan tanggal terima/terbit naskah serta perbaikan selektor `scripts/audit_e2e_optional_file.py`.
+
+---
+
 ## [2026-11-21] Audit End-to-End Komprehensif Frontend & Backend (100% Pass)
 
 - Master Chrome UI Test Suite: 11/11 modul antarmuka dinyatakan lolos 100% (Beranda, Login, Dashboard, Surat Masuk, Surat Keluar, Riwayat Disposisi, Ekspedisi, Klasifikasi, Pengguna, Audit Trail, dan Pusat Laporan Eksekutif).

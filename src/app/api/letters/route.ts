@@ -45,10 +45,12 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: false, message: 'Akses ditolak. Peran tidak memiliki izin menambah arsip.' }, { status: 403 });
     }
     const body = await request.json();
-    if (session.username === 'magang_masuk' && body.direction === 'out') {
+    const targetDir: 'in' | 'out' = body.direction === 'out' ? 'out' : 'in';
+    body.direction = targetDir;
+    if (session.username === 'magang_masuk' && targetDir === 'out') {
       return NextResponse.json({ success: false, message: 'Akses ditolak. Akun Magang Surat Masuk hanya berhak mencatat Surat Masuk.' }, { status: 403 });
     }
-    if (session.username === 'magang_keluar' && body.direction === 'in') {
+    if (session.username === 'magang_keluar' && targetDir === 'in') {
       return NextResponse.json({ success: false, message: 'Akses ditolak. Akun Magang Surat Keluar hanya berhak mencatat Surat Keluar.' }, { status: 403 });
     }
     if (!body.number || !body.origin || !body.subject) {
@@ -73,11 +75,7 @@ export async function POST(request: Request) {
     });
   } catch (error: unknown) {
     console.error('API Letters POST error:', error);
-    const message = error instanceof Error ? error.message : 'Gagal menyimpan arsip';
-    return NextResponse.json(
-      { success: false, message },
-      { status: 500 }
-    );
+    return NextResponse.json({ success: false, message: 'Gagal menyimpan arsip ke basis data' }, { status: 500 });
   }
 }
 
@@ -133,11 +131,7 @@ export async function DELETE(request: Request) {
     return NextResponse.json({ success: true, count, message: `${count} arsip berhasil dihapus dari TiDB` });
   } catch (error: unknown) {
     console.error('API Letters DELETE error:', error);
-    const message = error instanceof Error ? error.message : 'Gagal menghapus arsip';
-    return NextResponse.json(
-      { success: false, message },
-      { status: 500 }
-    );
+    return NextResponse.json({ success: false, message: 'Gagal menghapus arsip dari basis data' }, { status: 500 });
   }
 }
 
@@ -152,10 +146,11 @@ export async function PUT(request: Request) {
     }
     const body = await request.json();
     const { id, direction, ...updates } = body;
-    if (session.username === 'magang_masuk' && direction === 'out') {
+    const targetDir: 'in' | 'out' = direction === 'out' ? 'out' : 'in';
+    if (session.username === 'magang_masuk' && targetDir === 'out') {
       return NextResponse.json({ success: false, message: 'Akses ditolak. Akun Magang Surat Masuk tidak berhak mengubah Surat Keluar.' }, { status: 403 });
     }
-    if (session.username === 'magang_keluar' && direction === 'in') {
+    if (session.username === 'magang_keluar' && targetDir === 'in') {
       return NextResponse.json({ success: false, message: 'Akses ditolak. Akun Magang Surat Keluar tidak berhak mengubah Surat Masuk.' }, { status: 403 });
     }
     if (!id) {
@@ -169,22 +164,18 @@ export async function PUT(request: Request) {
     if (updates.classification) updates.classification = sanitize(updates.classification);
     if (updates.receivedDate) updates.receivedDate = String(sanitize(updates.receivedDate)).slice(0, 10);
 
-    const ok = await updateLetter(id, updates, direction || 'in');
+    const ok = await updateLetter(id, updates, targetDir);
     if (!ok) {
       return NextResponse.json({ success: false, message: 'Arsip tidak ditemukan untuk diperbarui' }, { status: 404 });
     }
 
     const ip = getClientIp(request);
     const agent = request.headers.get('user-agent') || 'Unknown';
-    await logAudit('EDIT_ARSIP', direction === 'out' ? 'arsip_surat_keluar' : 'arsip_surat_masuk', id, session.id, ip, agent);
+    await logAudit('EDIT_ARSIP', targetDir === 'out' ? 'arsip_surat_keluar' : 'arsip_surat_masuk', id, session.id, ip, agent);
 
     return NextResponse.json({ success: true, message: 'Arsip berhasil diperbarui di TiDB Cloud' });
   } catch (error: unknown) {
     console.error('API Letters PUT error:', error);
-    const message = error instanceof Error ? error.message : 'Gagal memperbarui arsip';
-    return NextResponse.json(
-      { success: false, message },
-      { status: 500 }
-    );
+    return NextResponse.json({ success: false, message: 'Gagal memperbarui arsip pada basis data' }, { status: 500 });
   }
 }

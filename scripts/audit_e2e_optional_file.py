@@ -39,7 +39,7 @@ async def main():
 
         new_btn = page.locator("button:has-text('Indeks Surat Baru')")
         await new_btn.click()
-        await page.wait_for_selector(".new-form", timeout=5000)
+        await page.wait_for_selector(".modal-overlay form", timeout=5000)
         print("  ✓ Modal Indeks Surat Baru terbuka")
 
         # Verify button text has NO '(Bisa Banyak Foto)'
@@ -61,7 +61,7 @@ async def main():
 
         submit_btn = page.locator("button[type='submit']:has-text('Simpan Indeks Arsip')")
         await submit_btn.click()
-        await page.wait_for_selector(".new-form", state="detached", timeout=20000)
+        await page.wait_for_selector(".modal-overlay form", state="detached", timeout=20000)
         print("  ✓ Surat tanpa berkas sukses tersimpan di TiDB Cloud")
         await asyncio.sleep(1.0)
 
@@ -90,10 +90,10 @@ async def main():
         # STEP 6: CLICK UPLOAD NOW & ATTACH FILE IN EDIT MODAL
         print("\n[STEP 6] Mengunggah Berkas Lampiran via Modal Edit...")
         await upload_now_btn.click()
-        await page.wait_for_selector("text=Edit Arsip Agenda", timeout=5000)
+        await page.wait_for_selector("text=Ubah Arsip Agenda", timeout=5000)
         print("  ✓ Modal Edit Arsip terbuka otomatis")
 
-        status_text = await page.locator("text=Belum ada berkas lampiran terunggah").inner_text()
+        status_text = await page.locator(".modal-overlay >> text=Belum Ada Berkas").first.inner_text()
         print(f"  ✓ Status di form edit: '{status_text}'")
 
         edit_file_input = page.locator("input[type='file']").first
@@ -102,7 +102,7 @@ async def main():
 
         save_edit_btn = page.locator("button:has-text('Simpan Perubahan')")
         await save_edit_btn.click()
-        await page.wait_for_selector("text=Edit Arsip Agenda", state="detached", timeout=20000)
+        await page.wait_for_selector("text=Ubah Arsip Agenda", state="detached", timeout=20000)
         print("  ✓ Berkas berhasil diunggah dan disimpan ke TiDB & Cloudinary")
         await asyncio.sleep(1.0)
 

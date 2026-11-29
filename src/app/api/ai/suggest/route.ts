@@ -22,7 +22,7 @@ export async function POST(request: Request) {
       suggestion: result,
     });
   } catch (error: unknown) {
-    const message = error instanceof Error ? error.message : 'Gagal memproses klasifikasi.';
-    return NextResponse.json({ success: false, message }, { status: 500 });
+    console.error('API AI Suggest error:', error);
+    return NextResponse.json({ success: false, message: 'Gagal memproses rekomendasi klasifikasi.' }, { status: 500 });
   }
 }

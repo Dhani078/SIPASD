@@ -49,7 +49,7 @@ export async function GET() {
     }));
     return NextResponse.json({ success: true, users });
   } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : 'Gagal memuat daftar pengguna';
-    return NextResponse.json({ success: false, message: msg }, { status: 500 });
+    console.error('API Users GET error:', err);
+    return NextResponse.json({ success: false, message: 'Gagal memuat daftar pengguna' }, { status: 500 });
   }
 }

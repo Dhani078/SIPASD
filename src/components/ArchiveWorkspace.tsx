@@ -1,20 +1,17 @@
 'use client';
 
+import { useState } from 'react';
 import ArchiveTable from './ArchiveTable';
 import YearFilterControl from './YearFilterControl';
+import ManageDivisionsModal from './ManageDivisionsModal';
 import Icon from './Icon';
-import { classifications, venues, divisions, monthsList } from '@/data/constants';
+import { useDivisions } from '@/hooks/useDivisions';
+import { classifications, venues, monthsList } from '@/data/constants';
 import { letterKey } from '@/lib/format';
 import type { LetterRecord, ArchiveFilters } from '@/types';
 
 export const emptyFilters: ArchiveFilters = {
-  query: '',
-  urgency: '',
-  classification: '',
-  venue: '',
-  division: '',
-  year: '',
-  month: '',
+  query: '', urgency: '', classification: '', venue: '', division: '', year: '', month: '',
 };
 
 interface Props {
@@ -39,28 +36,13 @@ interface Props {
 }
 
 export default function ArchiveWorkspace({
-  letters,
-  isSuratMasuk = true,
-  filters,
-  onFilters,
-  selected,
-  onSelect,
-  onSelectDisp,
-  selectedIds,
-  onToggleSelect,
-  onToggleAll,
-  onBatchDelete,
-  onPrint,
-  onEdit,
-  onDelete,
-  onNew: _onNew,
-  onExport,
-  page,
-  onPage,
+  letters, isSuratMasuk = true, filters, onFilters, selected, onSelect, onSelectDisp,
+  selectedIds, onToggleSelect, onToggleAll, onBatchDelete, onPrint, onEdit, onDelete,
+  onNew: _onNew, onExport, page, onPage,
 }: Props) {
-  function update(key: keyof ArchiveFilters, value: string) {
-    onFilters({ ...filters, [key]: value });
-  }
+  const [manageDivs, setManageDivs] = useState(false);
+  const { names: divisionNames } = useDivisions();
+  const update = (key: keyof ArchiveFilters, value: string) => onFilters({ ...filters, [key]: value });
 
   return (
     <section className="panel archive-panel">
@@ -102,6 +84,12 @@ export default function ArchiveWorkspace({
           <Icon name="download" size={16} />
           Ekspor Excel
         </button>
+        {!isSuratMasuk && (
+          <button type="button" className="btn outline" onClick={() => setManageDivs(true)}>
+            <Icon name="edit" size={15} />
+            Kelola Bidang
+          </button>
+        )}
         {selectedIds.length > 0 && (
           <button className="btn danger" onClick={onBatchDelete}>
             <Icon name="trash" size={16} />
@@ -143,7 +131,7 @@ export default function ArchiveWorkspace({
           onChange={(e) => update('division', e.target.value)}
         >
           <option value="">Semua bidang</option>
-          {divisions.map((d) => (
+          {divisionNames.map((d) => (
             <option key={d}>{d}</option>
           ))}
         </select>
@@ -185,6 +173,7 @@ export default function ArchiveWorkspace({
           onPage={onPage}
         />
       </div>
+      {manageDivs && <ManageDivisionsModal onClose={() => setManageDivs(false)} />}
     </section>
   );
 }

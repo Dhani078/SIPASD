@@ -53,6 +53,12 @@ export default function PdfPreviewPanel({ letter, onClose, onPrint, onEdit, onDe
         <span className="text-[11px] font-mono text-slate-600">
           Tgl Surat: {letter.date}{letter.receivedDate ? ` (${letter.direction === 'in' ? 'Diterima' : 'Diterbitkan'}: ${letter.receivedDate})` : ''}
         </span>
+        {letter.requesterName && (
+          <>
+            <span className="text-slate-400 mx-1.5">|</span>
+            <span className="text-[11px] text-slate-700">Peminta Nomor: <b>{letter.requesterName}</b></span>
+          </>
+        )}
       </div>
 
       <div className="document-tools my-1.5 flex items-center justify-between flex-wrap gap-2">

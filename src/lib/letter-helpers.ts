@@ -1,17 +1,40 @@
 import type { Urgency } from '@/types';
 
+const CANONICAL_DIV_MAP: Record<string, string> = {
+  sekretariat: 'Sekretariat',
+  'sekretariat dispora': 'Sekretariat',
+  sekr: 'Sekretariat',
+  'subbagian keuangan': 'Subbagian Keuangan',
+  sub_keu: 'Subbagian Keuangan',
+  'subbagian umum & kepegawaian': 'Subbagian Umum & Kepegawaian',
+  'subbagian umum dan kepegawaian': 'Subbagian Umum & Kepegawaian',
+  sub_umum: 'Subbagian Umum & Kepegawaian',
+  'subbagian perencanaan & pelaporan': 'Subbagian Perencanaan & Pelaporan',
+  'subbagian perencanaan dan pelaporan': 'Subbagian Perencanaan & Pelaporan',
+  sub_ren: 'Subbagian Perencanaan & Pelaporan',
+  'pembudayaan olahraga': 'Pembudayaan Olahraga',
+  'bidang pembudayaan olahraga': 'Pembudayaan Olahraga',
+  pora: 'Pembudayaan Olahraga',
+  'peningkatan prestasi': 'Peningkatan Prestasi',
+  'bidang peningkatan prestasi olahraga': 'Peningkatan Prestasi',
+  prestasi: 'Peningkatan Prestasi',
+  'pengembangan pemuda': 'Pengembangan Pemuda',
+  'bidang pengembangan & pemberdayaan pemuda': 'Pengembangan Pemuda',
+  'bidang pengembangan dan pemberdayaan pemuda': 'Pengembangan Pemuda',
+  pemuda: 'Pengembangan Pemuda',
+  'pemberdayaan pemuda': 'Pemberdayaan Pemuda',
+  'bidang pemberdayaan pemuda': 'Pemberdayaan Pemuda',
+  pemberdayaan: 'Pemberdayaan Pemuda',
+  'sarana & prasarana': 'Sarana & Prasarana',
+  'bidang sarana dan prasarana olahraga': 'Sarana & Prasarana',
+  sapras: 'Sarana & Prasarana',
+};
+
 export function mapDivision(name?: string | null): string {
   if (!name) return 'Sekretariat';
-  if (name.includes('Keuangan') || name.includes('KEU')) return 'Subbagian Keuangan';
-  if (name.includes('Umum') || name.includes('Kepegawaian')) return 'Subbagian Umum & Kepegawaian';
-  if (name.includes('Perencanaan') || name.includes('Pelaporan')) return 'Subbagian Perencanaan & Pelaporan';
-  if (name.includes('Pembudayaan')) return 'Pembudayaan Olahraga';
-  if (name.includes('Prestasi')) return 'Peningkatan Prestasi';
-  if (name.includes('Pengembangan')) return 'Pengembangan Pemuda';
-  if (name.includes('Pemberdayaan')) return 'Pemberdayaan Pemuda';
-  if (name.includes('Pemuda')) return 'Pengembangan Pemuda';
-  if (name.includes('Sarana') || name.includes('Prasarana')) return 'Sarana & Prasarana';
-  return 'Sekretariat';
+  const trimmed = name.trim();
+  if (!trimmed) return 'Sekretariat';
+  return CANONICAL_DIV_MAP[trimmed.toLowerCase()] || trimmed;
 }
 
 export function detectVenue(text: string): string {
@@ -82,6 +105,22 @@ export function parseBidangId(name?: string): number {
   if (s.includes('prestasi')) return 3;
   if (s.includes('pemuda') || s.includes('pengembangan')) return 4;
   return s.includes('sarana') || s.includes('prasarana') ? 5 : 1;
+}
+
+export async function parseBidangIdAsync(
+  conn: { query: (sql: string, params: unknown[]) => Promise<unknown> },
+  name?: string
+): Promise<number> {
+  const trimmed = (name || '').trim();
+  if (!trimmed) return 1;
+  const [exact] = (await conn.query(
+    'SELECT id FROM bidang_dispora WHERE LOWER(nama_bidang) = LOWER(?) OR LOWER(kode_bidang) = LOWER(?) LIMIT 1',
+    [trimmed, trimmed]
+  )) as [Array<{ id: number }>, unknown];
+  if (exact && exact.length > 0) return Number(exact[0].id);
+  const fallbackId = parseBidangId(trimmed);
+  const [byId] = (await conn.query('SELECT id FROM bidang_dispora WHERE id = ? LIMIT 1', [fallbackId])) as [Array<{ id: number }>, unknown];
+  return byId && byId.length > 0 ? Number(byId[0].id) : 1;
 }
 
 export async function parseKlasifikasiId(conn: { query: (sql: string, params: unknown[]) => Promise<unknown> }, code?: string): Promise<number> {

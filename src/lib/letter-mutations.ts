@@ -4,7 +4,7 @@ import { getGdriveFolderUrl } from '@/data/constants';
 import { trashGoogleDriveFile, extractGoogleDriveFileId } from '@/lib/gdrive';
 import { deletePdf } from '@/lib/cloudinary';
 import { calculateNextWorkdayAgenda } from '@/lib/workday-slot';
-import { parseBidangId, parseKlasifikasiId } from '@/lib/letter-helpers';
+import { parseBidangIdAsync, parseKlasifikasiId } from '@/lib/letter-helpers';
 import { randomUUID } from 'crypto';
 
 export async function insertNewLetter(
@@ -40,7 +40,7 @@ export async function insertNewLetter(
 
       const dispId = randomUUID();
       const instStr = data.disposition?.instructions?.join(', ') || 'Tindak Lanjuti';
-      const bId = parseBidangId(data.disposition?.division || data.division);
+      const bId = await parseBidangIdAsync(conn, data.disposition?.division || data.division);
       const dStatus = data.disposition?.status || 'BELUM_DIPROSES';
       const dFile = data.dispositionFileUrl || data.disposition?.fileUrl || null;
       const dDrive = data.dispositionDriveUrl || data.disposition?.driveUrl || null;
@@ -62,7 +62,7 @@ export async function insertNewLetter(
       );
       const nomorAgenda = calculateNextWorkdayAgenda(issuedDate, 'out', rows.map((r) => r.nomor_agenda)).agendaNumber;
       const nextUrut = rows.reduce((max, r) => Math.max(max, Number(r.nomor_urut || 0)), 0) + 1;
-      const pId = parseBidangId(data.division);
+      const pId = await parseBidangIdAsync(conn, data.division);
 
       await conn.query(
         'INSERT INTO arsip_surat_keluar (id, nomor_agenda, nomor_surat, nomor_urut, tahun, kode_klasifikasi_id, bidang_pemrakarsa_id, venue, tanggal_surat, tanggal_diterbitkan, tujuan_instansi, perihal, ringkasan_isi, file_url, cloudinary_public_id, drive_url, file_name_original, indexed_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
@@ -167,7 +167,7 @@ export async function updateLetter(
     if (data.disposition) {
       const d = data.disposition;
       const instStr = d.instructions?.join(', ') || 'Tindak Lanjuti';
-      const bId = d.division || data.division ? parseBidangId(d.division || data.division) : null;
+      const bId = d.division || data.division ? await parseBidangIdAsync(pool, d.division || data.division) : null;
       const dFile = data.dispositionFileUrl || d.fileUrl || null;
       const dDrive = data.dispositionDriveUrl || d.driveUrl || null;
       const dName = data.dispositionFileName || d.fileName || null;
@@ -177,7 +177,7 @@ export async function updateLetter(
       );
     }
   } else {
-    const pId = data.division ? parseBidangId(data.division) : null;
+    const pId = data.division ? await parseBidangIdAsync(pool, data.division) : null;
     await query(
       'UPDATE arsip_surat_keluar SET nomor_surat = COALESCE(?, nomor_surat), tujuan_instansi = COALESCE(?, tujuan_instansi), perihal = COALESCE(?, perihal), tanggal_surat = COALESCE(?, tanggal_surat), tanggal_diterbitkan = COALESCE(?, tanggal_diterbitkan), kode_klasifikasi_id = COALESCE(?, kode_klasifikasi_id), bidang_pemrakarsa_id = COALESCE(?, bidang_pemrakarsa_id), venue = CASE WHEN ? = 1 THEN ? ELSE venue END, file_url = COALESCE(?, file_url), cloudinary_public_id = COALESCE(?, cloudinary_public_id), drive_url = COALESCE(?, drive_url), file_name_original = COALESCE(?, file_name_original) WHERE id = ?',
       [data.number ?? null, data.origin ?? null, data.subject ?? null, data.date ?? null, data.receivedDate ?? null, kId, pId, cleanVenue !== undefined ? 1 : 0, cleanVenue ?? null, data.fileUrl ?? null, data.cloudinaryPublicId ?? null, data.driveUrl ?? null, data.fileName ?? null, row.id]

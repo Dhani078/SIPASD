@@ -51,6 +51,7 @@ export interface LetterRecord {
   direction: Direction; // in | out
   classification: string; // Kode Klasifikasi
   venue: string; // Venue Olahraga
+  requesterName?: string; // Petugas Peminta Nomor
   division: string; // Bidang
   disposition: Disposition;
   fileUrl?: string; // Cloudinary CDN streaming URL
@@ -154,6 +155,8 @@ export interface BidangDispora {
   id: number;
   kode_bidang: string;
   nama_bidang: string;
+  display_name?: string;
   nama_kepala: string;
   nip_kepala: string;
+  is_core?: boolean;
 }

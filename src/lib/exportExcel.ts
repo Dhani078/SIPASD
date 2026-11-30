@@ -18,7 +18,7 @@ export async function exportExcel(letters: LetterRecord[], filePrefix = 'Buku-Ag
     { header: 'Asal / Tujuan Instansi', key: 'origin', width: 45 },
     { header: 'Perihal', key: 'subject', width: 85 },
     { header: 'Sifat', key: 'type', width: 12 },
-    { header: 'Venue', key: 'venue', width: 30 },
+    { header: 'Petugas Peminta / Venue', key: 'venue', width: 30 },
     { header: 'Bidang', key: 'division', width: 28 },
     { header: 'Instruksi', key: 'instructions', width: 35 },
     { header: 'Catatan Disposisi', key: 'notes', width: 60 },
@@ -27,6 +27,7 @@ export async function exportExcel(letters: LetterRecord[], filePrefix = 'Buku-Ag
   letters.forEach((l) =>
     sheet.addRow({
       ...l,
+      venue: l.requesterName || l.venue,
       receivedDate: l.receivedDate || l.disposition?.date || l.date,
       direction: l.direction === 'in' ? 'Surat Masuk' : 'Surat Keluar',
       instructions: l.disposition?.instructions?.join(', ') || '-',

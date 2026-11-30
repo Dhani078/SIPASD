@@ -127,6 +127,11 @@ export default function ArchiveTable({
                       {!compact && letter.direction === 'in' && (
                         <small className="mono text-[11px] text-slate-500">{letter.number}</small>
                       )}
+                      {letter.requesterName && (
+                        <span className="inline-flex items-center text-[10px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">
+                          Peminta: {letter.requesterName}
+                        </span>
+                      )}
                       {!letter.fileUrl && (
                         <span
                           className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-300"

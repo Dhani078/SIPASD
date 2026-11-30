@@ -78,6 +78,7 @@ export async function getRealLetters(): Promise<LetterRecord[]> {
       direction: 'in',
       classification: r.kode_klasifikasi || classifyText(combinedText)?.code || '005',
       venue: r.venue || detectVenue(combinedText),
+      requesterName: r.venue || undefined,
       division: div,
       disposition: {
         official: r.pejabat_pendisposisi || '-',
@@ -120,6 +121,7 @@ export async function getRealLetters(): Promise<LetterRecord[]> {
       direction: 'out',
       classification: cls,
       venue: r.venue || detectVenue(combinedText),
+      requesterName: r.venue || undefined,
       division: div,
       disposition: {
         official: '-',

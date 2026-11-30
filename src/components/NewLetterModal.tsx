@@ -6,7 +6,8 @@ import Icon from './Icon';
 import NewLetterDisposisiFields from './NewLetterDisposisiFields';
 import LetterFileUpload from './LetterFileUpload';
 import UploadProgressBar from './UploadProgressBar';
-import { classifications, venues, divisions } from '@/data/constants';
+import DivisionCrudField from './DivisionCrudField';
+import { classifications } from '@/data/constants';
 import { classifyText, type ClassificationResult } from '@/lib/classifier';
 import { getWorkdayIndex, format5Digit, calculateNextWorkdayAgenda } from '@/lib/workday-slot';
 import { todayWitaString } from '@/lib/format';
@@ -34,6 +35,7 @@ export default function NewLetterModal({ direction, onClose, onSave, letters, us
   const [classList, setClassList] = useState<Array<[string, string]>>(() => classifications.map(([c, n]) => [c, n]));
   const [today] = useState(() => todayWitaString());
   const [pickedDate, setPickedDate] = useState(() => todayWitaString());
+  const [outDivision, setOutDivision] = useState('Sekretariat');
   const [numMode, setNumMode] = useState<'auto' | 'manual'>('auto'), [manualNum, setManualNum] = useState('');
   const uid = useId();
 
@@ -66,7 +68,7 @@ export default function NewLetterModal({ direction, onClose, onSave, letters, us
       await onSave({
         number: val('number'), origin: val('origin'), subject: val('subject'),
         date: val('date') || today, receivedDate: val('received') || today, direction: kind, classification: classCode, venue: val('venue') || '-',
-        division: (kind === 'out' ? val('division') : val('disposisi_division')) || 'Sekretariat',
+        division: (kind === 'out' ? outDivision : val('disposisi_division')) || 'Sekretariat',
         type: (val('urgency') || 'Biasa') as Urgency,
         disposition: {
           official: val('official') || 'Pebriadin Hapiz, AP, M.Si', date: val('received') || today,
@@ -163,16 +165,13 @@ export default function NewLetterModal({ direction, onClose, onSave, letters, us
               </select>
             </div>
             <div>
-              <label htmlFor={`${uid}-ven`} className="block text-[11px] font-semibold text-slate-700 mb-1">Venue Olahraga</label>
-              <select id={`${uid}-ven`} name="venue" className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs focus:border-emerald-600 outline-none"><option value="-">- Tidak Terkait Venue -</option>{venues.map((v) => <option key={v}>{v}</option>)}</select>
+              <label htmlFor={`${uid}-req`} className="block text-[11px] font-semibold text-slate-700 mb-1">Petugas Peminta Nomor</label>
+              <input id={`${uid}-req`} name="venue" maxLength={100} placeholder="Nama petugas peminta nomor (opsional)..." className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs focus:border-emerald-600 outline-none" />
             </div>
           </div>
 
           {kind === 'out' && (
-            <div>
-              <label htmlFor={`${uid}-div`} className="block text-[11px] font-semibold text-slate-700 mb-1">Bidang Pemrakarsa / Pengusul</label>
-              <select id={`${uid}-div`} name="division" className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs focus:border-emerald-600 outline-none">{divisions.map((d) => <option key={d} value={d}>{d}</option>)}</select>
-            </div>
+            <DivisionCrudField id={`${uid}-div`} label="Bidang Pemrakarsa / Pengusul" name="division" value={outDivision} onChange={setOutDivision} />
           )}
 
           <LetterFileUpload file={file} onFileChange={setFile} />

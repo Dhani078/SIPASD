@@ -22,6 +22,7 @@
 | **10** | `/api/expedition` | `POST` | Catat atau perbarui bukti distribusi fisik surat keluar (Upsert) | `SUPER_ADMIN`, `PETUGAS_ARSIP` | `CATAT_EKSPEDISI` |
 | **11** | `/api/audit` | `GET` | Ekstraksi 100 log forensik aktivitas sistem dari TiDB Cloud | `SUPER_ADMIN` (Strict) | Tidak ada |
 | **12** | `/api/ai/suggest` | `POST` | Klasifikasi teks perihal dinas berbasis Permendagri No. 83/2022 | Publik / Staf | Tidak ada |
+| **13** | `/api/divisions` | `GET`, `POST`, `PUT`, `DELETE` | CRUD permanen daftar Bidang Pemrakarsa dan Seksi (`bidang_dispora`) dengan proteksi bidang induk dan relasi arsip | Sesi Aktif (`GET`), `SUPER_ADMIN` / `PETUGAS_ARSIP` (Mutasi) | `TAMBAH_BIDANG`, `EDIT_BIDANG`, `HAPUS_BIDANG` |
 
 ---
 

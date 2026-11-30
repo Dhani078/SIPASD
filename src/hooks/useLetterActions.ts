@@ -51,8 +51,10 @@ export function useLetterActions(
     const data = await res.json();
     if (!res.ok) throw new Error(data.message || 'Gagal menyimpan arsip');
     const agendaNum = (data.agendaNumber || 'BARU').split('/')[0];
+    const cleanReq = record.venue && record.venue !== '-' ? record.venue : undefined;
     const newRecord: LetterRecord = {
       ...record, fileUrl, cloudinaryPublicId: publicId, driveUrl, id: agendaNum, rawId: data.id,
+      requesterName: cleanReq,
       fileName: finalFileName || `${agendaNum}.pdf`,
       dispositionFileUrl: dispUrl, dispositionDriveUrl: dispDrive, dispositionFileName: finalDispName,
     };
@@ -156,11 +158,13 @@ export function useLetterActions(
     if (!res.ok) throw new Error(data.message || 'Gagal memperbarui arsip');
 
     const matchKey = activeTarget ? letterKey(activeTarget) : `${direction}:${id}`;
+    const updatedReq = updates.venue !== undefined ? (updates.venue && updates.venue !== '-' ? updates.venue : undefined) : activeTarget?.requesterName;
     setLetters((prev) =>
       prev.map((l) =>
         letterKey(l) === matchKey
           ? {
               ...l, ...updates,
+              requesterName: updatedReq,
               ...(fileUrl ? { fileUrl } : {}), ...(publicId ? { cloudinaryPublicId: publicId } : {}),
               ...(driveUrl ? { driveUrl } : {}), ...(finalFileName ? { fileName: finalFileName } : {}),
               ...(dispUrl ? { dispositionFileUrl: dispUrl } : {}), ...(dispDrive ? { dispositionDriveUrl: dispDrive } : {}),

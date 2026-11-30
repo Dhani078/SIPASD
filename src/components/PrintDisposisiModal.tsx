@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Modal from './Modal';
 import Letter from './Letter';
 import Icon from './Icon';
+import { useDivisions } from '@/hooks/useDivisions';
 import { divisions } from '@/data/constants';
 import type { Disposition, LetterRecord } from '@/types';
 
@@ -16,6 +17,7 @@ interface Props {
 }
 
 export default function PrintDisposisiModal({ letter, onClose, onSaveDisposition }: Props) {
+  const { names: divisionNames } = useDivisions();
   const [paper, setPaper] = useState('A4');
   const [editMode, setEditMode] = useState(false);
   const [savingDisp, setSavingDisp] = useState(false);
@@ -132,7 +134,7 @@ export default function PrintDisposisiModal({ letter, onClose, onSaveDisposition
               value={editData.division}
               onChange={(e) => setEditData({ ...editData, division: e.target.value })}
             >
-              {divisions.map((d) => (<option key={d}>{d}</option>))}
+              {divisionNames.map((d) => (<option key={d}>{d}</option>))}
             </select>
           </label>
           <div>

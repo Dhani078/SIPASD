@@ -2,7 +2,8 @@
 
 import Icon from './Icon';
 import YearFilterControl from './YearFilterControl';
-import { divisions, monthsList } from '@/data/constants';
+import { useDivisions } from '@/hooks/useDivisions';
+import { monthsList } from '@/data/constants';
 
 export type StatusFilter = 'ALL' | 'BELUM_DIPROSES' | 'PROSES' | 'SELESAI';
 
@@ -29,6 +30,7 @@ export default function DispositionFilters({
   divisionFilter, setDivisionFilter, urgencyFilter, setUrgencyFilter,
   getStatusLabel,
 }: Props) {
+  const { names: divisionNames } = useDivisions();
   const hasActiveFilters = Boolean(
     searchQuery || statusFilter !== 'ALL' || yearFilter || monthFilter || divisionFilter || urgencyFilter
   );
@@ -82,7 +84,7 @@ export default function DispositionFilters({
           className="border border-slate-300 rounded px-2.5 py-1.5 text-xs bg-white text-slate-700"
         >
           <option value="">Semua Bidang Dinas</option>
-          {divisions.map((d) => (
+          {divisionNames.map((d) => (
             <option value={d} key={d}>{d}</option>
           ))}
         </select>

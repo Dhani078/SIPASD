@@ -1,7 +1,7 @@
 'use client';
 
 import Icon from './Icon';
-import { divisions } from '@/data/constants';
+import { useDivisions } from '@/hooks/useDivisions';
 
 interface Props {
   reportType: string; setReportType: (v: string) => void;
@@ -22,6 +22,7 @@ export default function ReportsFilterBar({
   divisionFilter, setDivisionFilter, onRefresh, onExportExcel,
   loading = false, dataCount = 0, onPrint,
 }: Props) {
+  const { names: divisionNames } = useDivisions();
   return (
     <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4 print:hidden">
       <div className="flex flex-col md:flex-row gap-4 justify-between items-start md:items-center">
@@ -97,7 +98,7 @@ export default function ReportsFilterBar({
             <label htmlFor="select-division-filter" className="block text-slate-600 font-medium mb-1">Filter Bidang / Unit Kerja:</label>
             <select id="select-division-filter" value={divisionFilter} onChange={(e) => setDivisionFilter(e.target.value)} className="w-full px-3 py-2 border border-slate-300 rounded-lg text-slate-800 bg-slate-50">
               <option value="">Semua Bidang &amp; Subbagian</option>
-              {divisions.map((d) => <option key={d} value={d}>{d}</option>)}
+              {divisionNames.map((d) => <option key={d} value={d}>{d}</option>)}
             </select>
           </div>
         )}

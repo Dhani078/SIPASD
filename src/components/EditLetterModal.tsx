@@ -4,7 +4,8 @@ import { useId, useState, useEffect } from 'react';
 import Modal from './Modal';
 import Icon from './Icon';
 import UploadProgressBar from './UploadProgressBar';
-import { divisions, classifications, venues } from '@/data/constants';
+import DivisionCrudField from './DivisionCrudField';
+import { classifications } from '@/data/constants';
 import type { UploadProgress } from '@/hooks/useLetterActions';
 import type { LetterRecord, Urgency } from '@/types';
 
@@ -22,7 +23,7 @@ export default function EditLetterModal({ letter, onClose, onSave }: Props) {
   const [type, setType] = useState<Urgency>(letter.type), [division, setDivision] = useState(letter.division || 'Sekretariat');
   const [classification, setClassification] = useState(letter.classification || '005');
   const [classList, setClassList] = useState<Array<[string, string]>>(() => classifications.map(([c, n]) => [c, n]));
-  const [venue, setVenue] = useState(letter.venue || '-');
+  const [requesterName, setRequesterName] = useState(letter.requesterName || '');
   const [official, setOfficial] = useState(letter.disposition?.official || 'Pebriadin Hapiz, AP, M.Si');
   const [dispStatus, setDispStatus] = useState<DispStatus>(letter.disposition?.status || 'PROSES');
   const [notes, setNotes] = useState(letter.disposition?.notes || '');
@@ -41,7 +42,7 @@ export default function EditLetterModal({ letter, onClose, onSave }: Props) {
     if (!number.trim() || !origin.trim() || !subject.trim()) { setErr('Nomor surat, instansi, dan perihal wajib diisi.'); return; }
     setSaving(true); setErr('');
     try {
-      const updates: Partial<LetterRecord> = { number: number.trim(), origin: origin.trim(), subject: subject.trim(), date, receivedDate, type, division, classification, venue };
+      const updates: Partial<LetterRecord> = { number: number.trim(), origin: origin.trim(), subject: subject.trim(), date, receivedDate, type, division, classification, venue: requesterName.trim() || '-' };
       if (letter.direction === 'in') {
         updates.disposition = {
           official: official.trim() || 'Pebriadin Hapiz, AP, M.Si', date: receivedDate || letter.disposition?.date || date, division,
@@ -96,12 +97,7 @@ export default function EditLetterModal({ letter, onClose, onSave }: Props) {
               <label htmlFor={`${uid}-orig`} className="block font-semibold mb-1.5 text-slate-700">{letter.direction === 'in' ? 'Asal Instansi / Pengirim' : 'Tujuan Instansi'} <span className="text-red-500">*</span></label>
               <input id={`${uid}-orig`} type="text" value={origin} onChange={(e) => setOrigin(e.target.value)} required className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none transition" />
             </div>
-            <div>
-              <label htmlFor={`${uid}-div`} className="block font-semibold mb-1.5 text-slate-700">{letter.direction === 'in' ? 'Bidang Tujuan Disposisi' : 'Bidang Pemrakarsa'}</label>
-              <select id={`${uid}-div`} value={division} onChange={(e) => setDivision(e.target.value)} className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none transition">
-                {divisions.map((d) => <option key={d} value={d}>{d}</option>)}
-              </select>
-            </div>
+            <DivisionCrudField id={`${uid}-div`} label={letter.direction === 'in' ? 'Bidang Tujuan Disposisi' : 'Bidang Pemrakarsa'} value={division} onChange={setDivision} allowCrud={letter.direction === 'out'} />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -112,11 +108,8 @@ export default function EditLetterModal({ letter, onClose, onSave }: Props) {
               </select>
             </div>
             <div>
-              <label htmlFor={`${uid}-ven`} className="block font-semibold mb-1.5 text-slate-700">Venue Olahraga</label>
-              <select id={`${uid}-ven`} value={venue} onChange={(e) => setVenue(e.target.value)} className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs focus:border-emerald-600 outline-none">
-                <option value="-">- Tidak Terkait Venue -</option>
-                {venues.map((v) => <option key={v} value={v}>{v}</option>)}
-              </select>
+              <label htmlFor={`${uid}-req`} className="block font-semibold mb-1.5 text-slate-700">Petugas Peminta Nomor</label>
+              <input id={`${uid}-req`} type="text" value={requesterName} onChange={(e) => setRequesterName(e.target.value)} maxLength={100} placeholder="Nama petugas peminta nomor (opsional)..." className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs focus:border-emerald-600 outline-none" />
             </div>
           </div>
 

@@ -5,6 +5,13 @@ Format: `[YYYY-MM-DD] Fitur/Perbaikan - Deskripsi`
 
 ---
 
+## [2026-11-30] Input Petugas Peminta Nomor & CRUD Permanen Bidang Pemrakarsa (v2.85.0)
+
+- Input Petugas Peminta Nomor (`NewLetterModal.tsx`, `EditLetterModal.tsx`, `ArchiveTable.tsx`, `PdfPreviewPanel.tsx`, `exportExcel.ts`): Mengganti pilihan dropdown `Venue Olahraga` pada formulir tambah dan ubah Surat Masuk maupun Surat Keluar menjadi kolom teks manual `Petugas Peminta Nomor` (maks. 100 karakter) tanpa migrasi kolom DB destruktif, lengkap dengan pencarian `matchesSearch`, lencana baris tabel, panel pratinjau PDF, serta ekspor Excel.
+- CRUD Permanen Bidang Pemrakarsa & Seksi (`/api/divisions`, `src/lib/divisions.ts`, `src/hooks/useDivisions.ts`, `DivisionCrudField.tsx`, `ManageDivisionsModal.tsx`): Menambahkan endpoint REST CRUD (`GET`/`POST`/`PUT`/`DELETE`) berbasis tabel `bidang_dispora` di TiDB Cloud dengan otorisasi ketat (`SUPER_ADMIN` dan `PETUGAS_ARSIP`), pencegahan duplikasi (HTTP 409), proteksi 9 bidang induk serta bidang yang masih dipakai surat (HTTP 400/409). Dropdown pemrakarsa di Surat Keluar, Disposisi, Filter Arsip, Cetak Disposisi, dan Pusat Laporan kini tersinkronisasi otomatis secara real-time.
+
+---
+
 ## [2026-11-30] Perbaikan Ekspor Excel Terfilter pada Ekspedisi, Buku Agenda & Disposisi (v2.84.0)
 
 - Distribusi Ekspedisi (`DistributionView.tsx`): Tombol Ekspor Excel kini mengekspor hanya data `filtered` dengan format kolom khusus Ekspedisi (`Tgl Kirim`, `Kurir`, `Penerima`, `Status`) ke berkas `Rekap-Buku-Ekspedisi-*.xlsx`.

@@ -56,6 +56,7 @@ export function matchesSearch(
     summary?: string;
     classification?: string;
     venue?: string;
+    requesterName?: string;
     division?: string;
   },
   query: string
@@ -69,6 +70,7 @@ export function matchesSearch(
     letter.summary || '',
     letter.classification || '',
     letter.venue || '',
+    letter.requesterName || '',
     letter.division || '',
   ]
     .join(' ')

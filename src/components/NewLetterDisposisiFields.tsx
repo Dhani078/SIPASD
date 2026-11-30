@@ -2,7 +2,7 @@
 
 import { useId } from 'react';
 import Icon from './Icon';
-import { divisions } from '@/data/constants';
+import { useDivisions } from '@/hooks/useDivisions';
 import LetterFileUpload from './LetterFileUpload';
 
 interface Props {
@@ -27,6 +27,7 @@ export default function NewLetterDisposisiFields({
   defaultOfficial = 'Pebriadin Hapiz, AP, M.Si',
 }: Props) {
   const uid = useId();
+  const { names: divisionNames } = useDivisions();
 
   return (
     <div className="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200/80 space-y-3 mt-1">
@@ -74,7 +75,7 @@ export default function NewLetterDisposisiFields({
             Diteruskan Kepada (Bidang)
           </label>
           <select id={`${uid}-div`} name="disposisi_division" className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20">
-            {divisions.map((d) => (
+            {divisionNames.map((d) => (
               <option key={d} value={d}>
                 {d}
               </option>

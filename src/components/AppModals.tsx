@@ -76,6 +76,7 @@ export default function AppModals({
           letter={editTarget}
           onClose={() => setEditTarget(null)}
           onSave={onUpdateLetter}
+          user={user}
         />
       )}
       {modal === 'new' && (

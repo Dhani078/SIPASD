@@ -19,7 +19,7 @@ interface Props {
   user: DemoUser;
   onSelect: (letter: LetterRecord) => void;
   onSelectDisp?: (letter: LetterRecord) => void;
-  onClassify: (code: string) => void;
+  onClassify: (code: string, dir?: 'in' | 'out') => void;
   onExport: () => void;
   onPrint: (letter: LetterRecord) => void;
   onEdit?: (letter: LetterRecord) => void;

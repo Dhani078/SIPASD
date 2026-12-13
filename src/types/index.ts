@@ -149,6 +149,11 @@ export interface KlasifikasiArsip {
   uraian: string;
   retensi_aktif_tahun: number;
   retensi_inaktif_tahun: number;
+  created_at?: string;
+  sm_count?: number;
+  sk_count?: number;
+  usage_count?: number;
+  is_core?: boolean;
 }
 
 export interface BidangDispora {

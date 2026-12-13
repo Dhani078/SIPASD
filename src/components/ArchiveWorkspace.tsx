@@ -6,7 +6,8 @@ import YearFilterControl from './YearFilterControl';
 import ManageDivisionsModal from './ManageDivisionsModal';
 import Icon from './Icon';
 import { useDivisions } from '@/hooks/useDivisions';
-import { classifications, venues, monthsList } from '@/data/constants';
+import { useClassifications } from '@/hooks/useClassifications';
+import { venues, monthsList } from '@/data/constants';
 import { letterKey } from '@/lib/format';
 import type { LetterRecord, ArchiveFilters } from '@/types';
 
@@ -42,6 +43,7 @@ export default function ArchiveWorkspace({
 }: Props) {
   const [manageDivs, setManageDivs] = useState(false);
   const { names: divisionNames } = useDivisions();
+  const { items: classItems } = useClassifications();
   const update = (key: keyof ArchiveFilters, value: string) => onFilters({ ...filters, [key]: value });
 
   return (
@@ -74,9 +76,12 @@ export default function ArchiveWorkspace({
           onChange={(e) => update('classification', e.target.value)}
         >
           <option value="">Semua kode</option>
-          {classifications.map(([code, label]) => (
-            <option value={code} key={code}>
-              {code} - {label}
+          {filters.classification && !classItems.some((c) => c.kode === filters.classification) && (
+            <option value={filters.classification}>{filters.classification}</option>
+          )}
+          {classItems.map((c) => (
+            <option value={c.kode} key={c.id}>
+              {c.kode} - {c.nama_klasifikasi}
             </option>
           ))}
         </select>

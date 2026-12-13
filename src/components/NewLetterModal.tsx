@@ -1,13 +1,14 @@
 'use client';
 
-import { useId, useState, useEffect } from 'react';
+import { useId, useState } from 'react';
 import Modal from './Modal';
 import Icon from './Icon';
 import NewLetterDisposisiFields from './NewLetterDisposisiFields';
 import LetterFileUpload from './LetterFileUpload';
 import UploadProgressBar from './UploadProgressBar';
 import DivisionCrudField from './DivisionCrudField';
-import { classifications } from '@/data/constants';
+import ClassificationCrudField from './ClassificationCrudField';
+import { canManageClassificationUser } from '@/hooks/useClassifications';
 import { classifyText, type ClassificationResult } from '@/lib/classifier';
 import { getWorkdayIndex, format5Digit, calculateNextWorkdayAgenda } from '@/lib/workday-slot';
 import { todayWitaString } from '@/lib/format';
@@ -32,20 +33,11 @@ export default function NewLetterModal({ direction, onClose, onSave, letters, us
   const [uploadProg, setUploadProg] = useState<UploadProgress | null>(null);
   const [posisiSurat, setPosisiSurat] = useState('Diterima Persuratan');
   const [aiRec, setAiRec] = useState<ClassificationResult | null>(null), [classCode, setClassCode] = useState('005');
-  const [classList, setClassList] = useState<Array<[string, string]>>(() => classifications.map(([c, n]) => [c, n]));
   const [today] = useState(() => todayWitaString());
   const [pickedDate, setPickedDate] = useState(() => todayWitaString());
   const [outDivision, setOutDivision] = useState('Sekretariat');
   const [numMode, setNumMode] = useState<'auto' | 'manual'>('auto'), [manualNum, setManualNum] = useState('');
   const uid = useId();
-
-  useEffect(() => {
-    fetch('/api/classification').then((r) => r.json()).then((res) => {
-      if (res.success && Array.isArray(res.data) && res.data.length > 0) {
-        setClassList(res.data.map((r: { kode: string; nama_klasifikasi: string }) => [String(r.kode), String(r.nama_klasifikasi)]));
-      }
-    }).catch(() => {});
-  }, []);
 
   const [pY, pM, pD] = pickedDate.split('-').map(Number);
   const safeYear = !isNaN(pY) && pY >= 2000 && pY <= 2200 ? pY : 2026;
@@ -158,12 +150,7 @@ export default function NewLetterModal({ direction, onClose, onSave, letters, us
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label htmlFor={`${uid}-cls`} className="block text-[11px] font-semibold text-slate-700 mb-1">Klasifikasi Arsip</label>
-              <select id={`${uid}-cls`} name="classification" value={classCode} onChange={(e) => setClassCode(e.target.value)} className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs focus:border-emerald-600 outline-none">
-                {classList.map(([code, label]) => (<option value={code} key={code}>{code} - {label}</option>))}
-              </select>
-            </div>
+            <ClassificationCrudField id={`${uid}-cls`} name="classification" value={classCode} onChange={setClassCode} allowCrud={canManageClassificationUser(user)} />
             <div>
               <label htmlFor={`${uid}-req`} className="block text-[11px] font-semibold text-slate-700 mb-1">Petugas Peminta Nomor</label>
               <input id={`${uid}-req`} name="venue" maxLength={100} placeholder="Nama petugas peminta nomor (opsional)..." className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs focus:border-emerald-600 outline-none" />

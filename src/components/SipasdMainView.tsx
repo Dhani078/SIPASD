@@ -165,7 +165,7 @@ export default function SipasdMainView({
           user={user}
           onSelect={setSelected}
           onSelectDisp={onSelectDisp}
-          onClassify={(c) => archive('in', { classification: c })}
+          onClassify={(c, dir = 'in') => archive(dir, { classification: c })}
           onExport={() => void exportExcel(visible)}
           onPrint={setPrintLetter}
           onEdit={onEdit}

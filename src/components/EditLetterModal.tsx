@@ -1,28 +1,29 @@
 'use client';
 
-import { useId, useState, useEffect } from 'react';
+import { useId, useState } from 'react';
 import Modal from './Modal';
 import Icon from './Icon';
 import UploadProgressBar from './UploadProgressBar';
 import DivisionCrudField from './DivisionCrudField';
-import { classifications } from '@/data/constants';
+import ClassificationCrudField from './ClassificationCrudField';
+import { canManageClassificationUser } from '@/hooks/useClassifications';
 import type { UploadProgress } from '@/hooks/useLetterActions';
-import type { LetterRecord, Urgency } from '@/types';
+import type { DemoUser, LetterRecord, Urgency } from '@/types';
 
 type DispStatus = 'BELUM_DIPROSES' | 'PROSES' | 'SELESAI';
 interface Props {
   letter: LetterRecord;
   onClose: () => void;
   onSave: (id: string, updates: Partial<LetterRecord>, file?: File, dispFile?: File, onProgress?: (p: UploadProgress) => void) => Promise<void>;
+  user?: DemoUser;
 }
 
-export default function EditLetterModal({ letter, onClose, onSave }: Props) {
+export default function EditLetterModal({ letter, onClose, onSave, user }: Props) {
   const [number, setNumber] = useState(letter.number), [origin, setOrigin] = useState(letter.origin);
   const [subject, setSubject] = useState(letter.subject), [date, setDate] = useState(letter.date);
   const [receivedDate, setReceivedDate] = useState(letter.receivedDate || letter.date);
   const [type, setType] = useState<Urgency>(letter.type), [division, setDivision] = useState(letter.division || 'Sekretariat');
   const [classification, setClassification] = useState(letter.classification || '005');
-  const [classList, setClassList] = useState<Array<[string, string]>>(() => classifications.map(([c, n]) => [c, n]));
   const [requesterName, setRequesterName] = useState(letter.requesterName || '');
   const [official, setOfficial] = useState(letter.disposition?.official || 'Pebriadin Hapiz, AP, M.Si');
   const [dispStatus, setDispStatus] = useState<DispStatus>(letter.disposition?.status || 'PROSES');
@@ -30,12 +31,6 @@ export default function EditLetterModal({ letter, onClose, onSave }: Props) {
   const [file, setFile] = useState<File | null>(null), [dispFile, setDispFile] = useState<File | null>(null);
   const [saving, setSaving] = useState(false), [err, setErr] = useState(''), [prog, setProg] = useState<UploadProgress | null>(null);
   const uid = useId();
-
-  useEffect(() => {
-    fetch('/api/classification').then((r) => r.json()).then((res) => {
-      if (res.success && Array.isArray(res.data) && res.data.length > 0) setClassList(res.data.map((r: { kode: string; nama_klasifikasi: string }) => [String(r.kode), String(r.nama_klasifikasi)]));
-    }).catch(() => {});
-  }, []);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -101,12 +96,7 @@ export default function EditLetterModal({ letter, onClose, onSave }: Props) {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div>
-              <label htmlFor={`${uid}-cls`} className="block font-semibold mb-1.5 text-slate-700">Klasifikasi Arsip</label>
-              <select id={`${uid}-cls`} value={classification} onChange={(e) => setClassification(e.target.value)} className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs focus:border-emerald-600 outline-none">
-                {classList.map(([c, n]) => <option key={c} value={c}>{c} - {n}</option>)}
-              </select>
-            </div>
+            <ClassificationCrudField id={`${uid}-cls`} value={classification} onChange={setClassification} allowCrud={canManageClassificationUser(user)} />
             <div>
               <label htmlFor={`${uid}-req`} className="block font-semibold mb-1.5 text-slate-700">Petugas Peminta Nomor</label>
               <input id={`${uid}-req`} type="text" value={requesterName} onChange={(e) => setRequesterName(e.target.value)} maxLength={100} placeholder="Nama petugas peminta nomor (opsional)..." className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs focus:border-emerald-600 outline-none" />
